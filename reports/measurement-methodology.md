@@ -8,9 +8,10 @@ must be collected so they are comparable to each other.
 ## Harness
 
 `scripts/performance-benchmark.sh` (host-side `/bin/sh`; device code runs
-read-only via `adb exec-out sh -s`). It never installs, disables,
-clears, or writes settings. It checks ADB first and exits `BLOCKED`
-(code 3) instead of retrying against a sleeping TV.
+read-only via `adb exec-out sh -c` with the embedded device script passed as a command string). It never installs, disables,
+clears, or writes settings. It checks ADB first, requires an unambiguous target (or exactly one connected
+device), and exits `BLOCKED` (code 3) instead of guessing or retrying against
+a sleeping TV.
 
 ```fish
 # Idle measurement, 60 s window (default), label "idle"
@@ -47,9 +48,12 @@ device-side part is embedded in the script (single file to audit).
 
 ## Playback protocol (Phase 4)
 
-Stock-vs-clone A/B is **unavailable**: stock YouTube was uninstalled
-(user 0) on 2026-12-12 and must not be restored without explicit
-approval. What can be measured without any configuration change:
+The controlled stock-vs-clone A/B was completed on 2026-12-13 and is
+reported in `ab-comparison-20261213.md`. Stock playback was user-confirmed
+at 1080p with the app's quality setting on Auto; delivered resolution was
+not independently captured by the harness. Do not restore stock or change
+the TV for another test without explicit user approval. For future clone-only
+measurements without configuration changes:
 
 1. From the controlled idle state, user launches the Morphe clone and
    plays **the same fixed test video** every run. Record: video title/ID,
