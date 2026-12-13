@@ -71,9 +71,12 @@ Standardized harness (read-only, `/proc/stat` window deltas, JSON + MD):
 ./scripts/performance-benchmark.sh 192.168.0.102:5555 60 idle1
 ```
 
-Controlled idle baseline **collected 2026-12-13** (3×60 s, no reboot,
-17.8 h uptime steady state — `reports/controlled-baseline-20261213.md`);
-playback benchmark still pending a user-present session
-(`reports/playback-benchmark-20261213.md`). Protocol:
-`reports/measurement-methodology.md`; limits:
-`reports/benchmark-limitations.md`.
+Controlled default-vs-optimized A/B **completed 2026-12-13**: three
+60-second idle windows per leg, plus one 300-second playback window per
+leg; optimized state was restored and rechecked. See
+`reports/ab-comparison-20261213.md` for the data and caveats. The separate
+17.8-hour steady-state idle reference is in
+`reports/controlled-baseline-20261213.md`. Responsiveness and boot checks
+are recorded in `reports/responsiveness-20261213.md` and
+`reports/boot-test-20261213.md`. Protocol: `reports/measurement-methodology.md`;
+limits: `reports/benchmark-limitations.md`.
