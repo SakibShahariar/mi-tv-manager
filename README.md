@@ -51,8 +51,8 @@ cp reports/baseline-$ts.txt backups/packages-$ts.txt
 
 No root, no bootloader unlocking, no flashing, no factory reset, no blind
 debloat, no disabling Play Services / firmware updates / Bluetooth / audio /
-tuner / SystemUI, no deleting app data as a shortcut, never uninstall the
-stock launcher or official YouTube. Prefer one reversible change at a time
+tuner / SystemUI, no deleting app data as a shortcut, never uninstall the stock launcher. Stock YouTube is currently uninstalled
+for user 0 at the user's request; do not restore or modify it without approval. Prefer one reversible change at a time
 (`pm disable-user --user 0 <pkg>` + recorded restore) with before/after
 measurements. Full rules in `AGENTS.md`.
 
