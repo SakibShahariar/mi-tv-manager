@@ -8,10 +8,11 @@ must be collected so they are comparable to each other.
 ## Harness
 
 `scripts/performance-benchmark.sh` (host-side `/bin/sh`; device code runs
-read-only via `adb exec-out sh -c` with the embedded device script passed as a command string). It never installs, disables,
-clears, or writes settings. It checks ADB first, requires an unambiguous target (or exactly one connected
-device), and exits `BLOCKED` (code 3) instead of guessing or retrying against
-a sleeping TV.
+read-only via `adb exec-out sh -c` with the embedded device script passed
+as a command string). It never installs, disables, clears, or writes
+settings. It checks ADB first, requires an unambiguous target (or exactly
+one connected device), and exits `BLOCKED` (code 3) instead of guessing or
+retrying against a sleeping TV.
 
 ```fish
 # Idle measurement, 60 s window (default), label "idle"
