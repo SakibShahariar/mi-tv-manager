@@ -9,8 +9,9 @@
 #     window-seconds  CPU sampling window (default 60, range 5..900)
 #     label         short suffix for the output directory (default "idle")
 #
-# The measurement itself runs on the TV via `adb exec-out sh -s` and is
-# strictly read-only: it never installs, disables, clears or writes settings.
+# The measurement itself runs on the TV via `adb exec-out sh -c` (temp file,
+# see transport note below) and is strictly read-only: it never installs,
+# disables, clears or writes settings.
 # Outputs (in reports/benchmark-<timestamp>-<label>/):
 #   raw.json     machine-readable results (validated with python3)
 #   summary.md   human-readable summary generated from raw.json
@@ -53,35 +54,37 @@ SUMMARY="$OUTDIR/summary.md"
 echo "measuring target=$TARGET window=${WINDOW}s label=$LABEL -> $OUTDIR"
 
 # --- Device-side measurement (POSIX sh, toybox/mksh compatible) ---
-adb -s "$TARGET" exec-out sh -s "$WINDOW" > "$RAW" <<'DEVICE_EOS'
+# NOTE: transport is `exec-out sh -c "$(cat file)" bench <window>` (proven on
+# this TV's adbd). `exec-out sh -s` with a stdin heredoc hangs here (>20 min
+# was observed twice despite a 5 s window), so the device script is written
+# to a temp file host-side and passed as a -c argument instead.
+TMPDEV="$OUTDIR/.device-benchmark.tmp.sh"
+cat > "$TMPDEV" <<'DEVICE_EOS'
 W="${1:-60}"
 HZ=$(getconf CLK_TCK 2>/dev/null || echo 100)
 case "$HZ" in ''|*[!0-9]*) HZ=100 ;; esac
 
 PKGS="com.spocky.projengmenu com.google.android.youtube.tv.morphe app.revanced.android.gms com.google.android.gms com.google.android.tvlauncher com.google.android.tvrecommendations com.mitv.tvhome.atv com.mitv.tvhome.michannel com.google.android.youtube.tv com.xiaomi.mitv.updateservice com.google.android.katniss com.google.android.apps.mediashell com.android.systemui org.smarttube.stable"
+# CPU/PSS tracking adds known sub-processes (pidof matches full cmdline)
+CPU_PKGS="$PKGS com.google.android.gms.unstable app.revanced.android.gms:persistent com.google.android.katniss:search com.google.android.katniss:interactor"
 KEYPKGS="com.spocky.projengmenu com.google.android.youtube.tv.morphe com.google.android.tvlauncher com.google.android.tvrecommendations com.mitv.tvhome.atv com.google.android.youtube.tv"
 ERRS=""
 
-sanitize() { printf '%s' "$1" | tr -d '"\\' | tr -c '[:print:]' '?'; }
+sanitize() { printf '%s' "$1" | tr -d '"\\'; }
 
-# sum utime+stime ticks over all pids whose cmdline starts with $1
+# sum utime+stime ticks over pids matching package/process name $1 via pidof
+# (fast C implementation; scanning every /proc cmdline per package took >20 min on this TV)
 proc_ticks() {
   total=0
-  for d in /proc/[0-9]*; do
-    [ -r "$d/cmdline" ] || continue
-    cmd=$(tr '\0' ' ' < "$d/cmdline" 2>/dev/null | cut -c1-120)
-    case "$cmd" in
-      "$1"*)
-        line=$(cat "$d/stat" 2>/dev/null) || continue
-        rest=${line#*) }
-        [ "$rest" = "$line" ] && continue
-        set -- $rest
-        u=${12:-0}; s=${13:-0}
-        case "$u" in ''|*[!0-9]*) u=0 ;; esac
-        case "$s" in ''|*[!0-9]*) s=0 ;; esac
-        total=$((total + u + s))
-        ;;
-    esac
+  for pid in $(pidof "$1" 2>/dev/null); do
+    line=$(cat "/proc/$pid/stat" 2>/dev/null) || continue
+    rest=${line#*) }
+    [ "$rest" = "$line" ] && continue
+    set -- $rest
+    u=${12:-0}; s=${13:-0}
+    case "$u" in ''|*[!0-9]*) u=0 ;; esac
+    case "$s" in ''|*[!0-9]*) s=0 ;; esac
+    total=$((total + u + s))
   done
   printf '%s' "$total"
 }
@@ -97,7 +100,7 @@ sample_cpu() {
 # sample 1
 set -- $(sample_cpu); T1=$1; I1=$2
 BEFORE=""
-for p in $PKGS; do BEFORE="$BEFORE $p=$(proc_ticks "$p")"; done
+for p in $CPU_PKGS; do BEFORE="$BEFORE $p=$(proc_ticks "$p")"; done
 
 sleep "$W"
 
@@ -111,7 +114,7 @@ else
 fi
 
 PROC_JSON=""
-for p in $PKGS; do
+for p in $CPU_PKGS; do
   # retrieve before-value for this package from BEFORE list
   bv=0
   for kv in $BEFORE; do
@@ -140,10 +143,10 @@ DPCT=$(awk -v u="$DUSED" -v t="$DTOT" 'BEGIN{if(t>0) printf "%.1f", 100*u/t; els
 # PSS (first meminfo section only)
 PSS_JSON=""
 MEMDUMP=$(dumpsys meminfo 2>/dev/null | head -n 50)
-for p in $PKGS com.google.android.gms.unstable; do
-  line=$(printf '%s\n' "$MEMDUMP" | grep -F "$p" | grep -m1 -E "^ +[0-9,]+K:" || true)
+for p in $CPU_PKGS; do
+  line=$(printf '%s\n' "$MEMDUMP" | grep -F "$p " | grep -m1 -E "^ +[0-9,]+K:" || true)
   if [ -n "$line" ]; then
-    kb=$(printf '%s' "$line" | awk '{print $1}' | tr -d ',K')
+    kb=$(printf '%s' "$line" | awk '{print $1}' | tr -d ',K:')
     PSS_JSON="$PSS_JSON\"$p\": $kb, "
   fi
 done
@@ -151,7 +154,10 @@ PSS_JSON=$(printf '%s' "$PSS_JSON" | sed 's/, $//')
 
 # wifi (sanitized, no credentials involved)
 WINFO=$(dumpsys wifi 2>/dev/null | grep -m1 "mWifiInfo" || true)
-WSSID=$(printf '%s' "$WINFO" | sed -n 's/.*SSID: "\([^"]*\)".*/\1/p' | head -c 80 | tr -d '"\\')
+WSSID=$(printf '%s' "$WINFO" | awk -F'SSID: "' '{print $2}' | cut -d'"' -f1 | head -c 80 | tr -d '"\\')
+if [ -z "$WSSID" ]; then
+  WSSID=$(printf '%s' "$WINFO" | sed -n 's/.*SSID: \([A-Za-z0-9 _-]*\),.*/\1/p' | head -c 80)
+fi
 WFREQ=$(printf '%s' "$WINFO" | sed -n 's/.*Frequency: \([0-9-]*\).*/\1/p')
 WRSSI=$(printf '%s' "$WINFO" | sed -n 's/.*RSSI: \([0-9-]*\).*/\1/p')
 WLINK=$(printf '%s' "$WINFO" | sed -n 's/.*Link speed: \([0-9-]*\)Mbps.*/\1/p')
@@ -180,11 +186,13 @@ for p in $PKGS; do
   if [ -n "$path" ]; then inst=true; else inst=false; fi
   case " $DISABLED_LIST " in *"package:$p "*) dis=true ;; *) dis=false ;; esac
   en="null"
-  case " $KEYPKGS " in *" $p "*)
-    en=$(dumpsys package "$p" 2>/dev/null | grep -m1 "User 0: ceData" | sed -n 's/.*enabled=\([0-9]*\).*/\1/p')
-    [ -n "$en" ] || en="null"
-    ;;
-  esac
+  if [ "$inst" = "true" ]; then
+    case " $KEYPKGS " in *" $p "*)
+      en=$(dumpsys package "$p" 2>/dev/null | grep -m1 "User 0: ceData" | sed -n 's/.*enabled=\([0-9]*\).*/\1/p')
+      [ -n "$en" ] || en="null"
+      ;;
+    esac
+  fi
   PKG_JSON="$PKG_JSON\"$p\": {\"installed\": $inst, \"disabled_user0\": $dis, \"enabled\": $en}, "
 done
 PKG_JSON=$(printf '%s' "$PKG_JSON" | sed 's/, $//')
@@ -210,9 +218,17 @@ printf '  "pss_kb": {%s},\n' "$PSS_JSON"
 printf '  "wifi": {"ssid": "%s", "frequency_mhz": %s, "rssi_dbm": %s, "link_speed_mbps": %s},\n' "$WSSID" "$WFREQ" "$WRSSI" "$WLINK"
 printf '  "animations": {"window_scale": "%s", "transition_scale": "%s", "animator_scale": "%s", "screen_off_timeout_ms": "%s"},\n' "$ANIM_W" "$ANIM_T" "$ANIM_A" "$SCREEN_MS"
 printf '  "packages": {%s},\n' "$PKG_JSON"
-printf '  "errors": ["%s"]\n' "$(printf '%s' "$ERRS" | sed 's/ /_/g; s/;/", "/g; s/, $//')"
+ERR_CLEAN=$(printf '%s' "$ERRS" | sed 's/ /_/g; s/^_*//; s/;_/;/g; s/;$//; s/;/", "/g')
+if [ -n "$ERR_CLEAN" ]; then
+  printf '  "errors": ["%s"]\n' "$ERR_CLEAN"
+else
+  printf '  "errors": []\n'
+fi
 printf '}\n'
 DEVICE_EOS
+sed "s/^W=.*/W=$WINDOW/" "$TMPDEV" > "$TMPDEV.2"
+adb -s "$TARGET" exec-out sh -c "$(cat "$TMPDEV.2") benchmark" > "$RAW"
+rm -f "$TMPDEV" "$TMPDEV.2"
 
 if [ ! -s "$RAW" ]; then
   echo "BLOCKED: empty result from device (see $RAW)" >&2

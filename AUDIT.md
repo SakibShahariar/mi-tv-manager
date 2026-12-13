@@ -120,9 +120,10 @@ single-snapshot or mixed-window measurements at differing uptimes,
 cache states and workloads (`reports/evidence-quality-20261213.md`).
 State changes (packages/settings/launcher) remain verified by
 read-back; performance *magnitudes* are unproven until the controlled
-baseline runs (`reports/controlled-baseline-20261213.md` — blocked
-2026-12-13, TV asleep; harness `scripts/performance-benchmark.sh`
-validated offline incl. blocked path). See
+baseline runs (`reports/controlled-baseline-20261213.md` — idle
+3×60 s collected 2026-12-13 at 17.8 h uptime, no reboot: total CPU
+mean 3.81%, MemAvailable mean 536,687 kB ±5 MB; playback benchmark
+still not run, needs a user-present session). See
 `reports/performance-comparison-20261213.md` for confirmed vs unproven
 vs regressed items, and `reports/measurement-methodology.md` +
 `reports/benchmark-limitations.md` for the replacement protocol.

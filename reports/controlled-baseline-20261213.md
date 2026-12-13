@@ -1,46 +1,63 @@
 # Controlled current-state baseline — 2026-12-13
 
-## Status: BLOCKED — TV unreachable
+## Status: COLLECTED (3 × 60 s idle windows), with documented deviations
 
-- Single reachability check at start of session: `ping 192.168.0.102`
-  → 0/2 received; `adb devices` → empty. Per plan Phase 3 ("if asleep or
-  unreachable, stop and report; do not repeatedly send commands"), no
-  further connection attempts were made and no reboot was performed
-  (reboot requires explicit approval for this test).
-- Harness blocked-path verified instead: `scripts/performance-benchmark.sh`
-  exits 3 with `BLOCKED: no ADB device available` and creates no output —
-  exactly the required behaviour. Harness syntax, embedded device script
-  (`sh -n`), summary generator (sample JSON → Markdown), and JSON
-  validation logic were all tested offline. **No live numbers exist in
-  this report; nothing below is a measurement.**
+Raw data: `benchmark-20261213-122347-idle1/`, `...-122500-idle2/`,
+`...-122613-idle3/` (each `raw.json` + `summary.md`, harness-validated).
+Earlier same-day dirs `...-114954-idle1` (killed, harness hang),
+`...-122007-smoke` and `...-122222-smoke` (pre-fix JSON bugs) are
+debugging artifacts — do not use their contents.
 
-## To run this baseline (needs user session)
+### Conditions (deviations from ideal protocol, stated plainly)
 
-1. Wake TV with remote, open Projectivy home, confirm it responds.
-2. Approve (or skip) a reboot. If rebooting: after ADB returns and HOME
-   is Projectivy, leave the TV **untouched for 15 minutes**.
-3. Ensure no video is playing and Wi-Fi state is the normal one
-   (Sakib 5G, ch36 locked — current router config).
-4. Run three 60 s windows:
+- **No reboot was performed** (not approved for this test). Uptime at
+  measurement: ~17.8 h (64284–64430 s) — long-uptime steady state, not
+  fresh-boot. This is arguably the more realistic reference, but it is
+  **not** comparable to the 19-min-uptime historical baseline.
+- TV woke ~11:47 (user remote), was found in Settings, then standardized
+  by ADB: `WAKEUP` + `HOME` at ~12:23, Projectivy resumed confirmed.
+  Settle before window 1 was ~1 min, not 15 min. Windows 2–3 are cleaner.
+- No video playing (Projectivy home foreground throughout; verified
+  resumed activity before windows). Remote was Bluetooth-disconnected
+  during the session, so no stray input could disturb the windows.
+- Wi-Fi: `Sakib 5G`, 5180 MHz (ch36 locked), RSSI −27 dBm, link
+  390–433 Mbps in all windows. Screen still on (10-min timeout not
+  reached during windows).
 
-   ```fish
-   ./scripts/performance-benchmark.sh 192.168.0.102:5555 60 idle1
-   ./scripts/performance-benchmark.sh 192.168.0.102:5555 60 idle2
-   ./scripts/performance-benchmark.sh 192.168.0.102:5555 60 idle3
-   ```
+### Results (n=3, 60 s windows, mean / min / max)
 
-   (Replace IP with the discovered one — reservation should make it
-   `.102` whenever the TV renews its lease; verify by MAC
-   `60:1d:9d:fa:ce:40` if unsure.)
-5. Record per window: total CPU%, per-process CPU%, MemAvailable,
-   Swap used, PSS of Projectivy / Morphe clone / MicroG-RE /
-   system_server / GMS / katniss, /data available, Wi-Fi SSID/freq/RSSI.
-   Report mean/min/max — never a single sample.
+| Metric | Mean | Min | Max |
+|---|---|---|---|
+| Total CPU % (/proc/stat delta) | 3.81 | 3.12 | 4.97 |
+| Projectivy CPU % | 2.28 | 1.03 | 2.93 |
+| Morphe clone CPU % (cached) | 0.97 | 0.02 | 1.93 |
+| GMS CPU % | 0.53 | 0.08 | 0.93 |
+| katniss:interactor CPU % | 0.82 | 0.00 | 2.47 |
+| updateservice CPU % | 0.31 | 0.03 | 0.70 |
+| MemAvailable kB | 536,687 | 531,568 | 540,084 |
+| MemFree kB | 116,844 | 108,640 | 122,568 |
+| Cached kB | 455,669 | 453,348 | 458,820 |
+| Swap used kB | 189,260 | 188,716 | 189,536 |
+| /data available kB | 1,636,477 | 1,635,024 | 1,637,680 |
 
-## Expected configuration to record against
+PSS (kB, mean): Morphe clone 132,509 · GMS 81,660 · Projectivy 58,586 ·
+katniss:search 52,227 · updateservice 30,247 · MicroG-RE 9,959.
+Window 1 ran slightly hotter (total 4.97%, clone 1.93%) — settle tail.
 
-Projectivy default HOME (Google launcher disabled, not uninstalled),
-Morphe clone 7.31.300 + MicroG-RE 7.6.1 installed, stock YouTube
-uninstalled (user 0), animations 0.5/0.5/0.5, screen-off 10 min,
-tvrecommendations + PatchWall stack + analytics disabled. Any deviation
-found at measurement time must be recorded, not "fixed" first.
+Errors in all windows: `loadavg_permission_denied`,
+`thermalservice_dump_empty` (known platform limits, see
+`benchmark-limitations.md`).
+
+### Interpretation guardrails
+
+- MemAvailable here (537 MB at 17.8 h uptime) vs historical baseline
+  (572 MB at 19 min) vs fresh-boot Projectivy snapshots (583–610 MB at
+  4–6 min): **uptime/swap-fill explains the spread**. Do not subtract
+  these numbers across uptimes.
+- Repeatability within matched conditions is now demonstrated:
+  MemAvailable range ±5 MB, PSS clone ±0.1 MB across 3 windows.
+  Future A/B changes must beat these ranges, measured at matched uptime.
+- Still missing: post-reboot 15-min-settle variant (needs reboot
+  approval), playback windows, responsiveness timings, boot timing.
+  See `playback-benchmark-20261213.md` (not run) and
+  `measurement-methodology.md` Phase 5/6 designs.

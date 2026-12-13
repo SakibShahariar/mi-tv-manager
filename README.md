@@ -72,8 +72,9 @@ Standardized harness (read-only, `/proc/stat` window deltas, JSON + MD):
 ./scripts/performance-benchmark.sh 192.168.0.102:5555 60 idle1
 ```
 
-Controlled idle/playback baselines are **blocked pending a wake-TV
-session** (`reports/controlled-baseline-20261213.md`,
-`reports/playback-benchmark-20261213.md`). Protocol:
+Controlled idle baseline **collected 2026-12-13** (3×60 s, no reboot,
+17.8 h uptime steady state — `reports/controlled-baseline-20261213.md`);
+playback benchmark still pending a user-present session
+(`reports/playback-benchmark-20261213.md`). Protocol:
 `reports/measurement-methodology.md`; limits:
 `reports/benchmark-limitations.md`.

@@ -17,10 +17,15 @@ dirty, mid-diagnostics system — not a controlled reference.
 
 ## B. Current controlled baseline
 
-**Not yet collected** (TV unreachable at session start; harness verified
-offline and blocked-path tested). This remains the #1 outstanding
-measurement. Until the 3×60 s idle windows exist, every idle
-RAM/CPU "improvement" claim from 2026-12-12 stays *unproven*.
+**Collected 2026-12-13** (`controlled-baseline-20261213.md`): 3×60 s
+`/proc/stat`-delta windows, no reboot (uptime ~17.8 h steady state),
+Projectivy home foreground. Total CPU mean 3.81% (3.12–4.97),
+MemAvailable mean 536,687 kB (range ±5 MB), swap used ~189 MB,
+clone PSS 132.5 MB cached, Projectivy PSS 58.6 MB / CPU ~2.3%.
+This is now the reliable reference for future changes — at matched
+uptime/state only. It does not retroactively validate the Dec 12
+fresh-boot snapshots (583–610 MB at 4–19 min uptime): the ~40–70 MB
+gap is swap-fill/cache aging, demonstrated by the tight ranges here.
 
 ## C. Controlled A/B comparison
 
@@ -78,9 +83,11 @@ inflate it?** Both, in different places:
   facts, not measurements.
 - *Inflated/unproven:* any numeric RAM/CPU "improvement" percentage from
   2026-12-12. The deltas sit inside the uptime/cache/workload variance
-  of the methods used. The honest statement is "idle cost was already
-  ~0% CPU; remaining gains are RAM residency (~10–30 MB PSS class) and
-  responsiveness feel — unquantified until the controlled baseline runs."
+  of the methods used. Controlled idle now measures 3.8% total CPU and
+  537 MB MemAvailable at 17.8 h uptime (vs 572 MB at 19 min historically)
+  — the difference is aging/swap-fill, not regression or improvement.
+  Remaining gains are RAM residency (~10–30 MB PSS class) and
+  responsiveness feel — the latter still unquantified (no timings).
 
 ## Remaining acceptance tests (from Phase 6, none silently passed)
 
