@@ -4,11 +4,10 @@ Working project for tuning a Xiaomi Mi TV P1 32 (`L32M6-6AEU`, device codename
 `volver` / `MiTV_MSSP2`) running Android 9 (API 28) on ARMv7 (`armeabi-v7a`),
 with ~1.4 GB RAM and 4.1 GB `/data` (1.7 GB free at first baseline).
 
-Goals, in priority order: faster/smoother home navigation, lower background
-RAM and CPU, faster app launches, no wasted storage — while preserving
-YouTube, Wi-Fi, Bluetooth, audio, live TV, HDMI, casting, the remote, and
-firmware updates. YouTube Morphe replacement comes **after** tuning (see the
-plan in `AGENTS.md`).
+Goals: a smoother, simpler TV focused on YouTube, with performance first
+and essential TV functions preserved. The current configuration and safety
+constraints are documented in `AGENTS.md`; Morphe is already installed and
+is the active YouTube app.
 
 ## Layout
 
@@ -38,7 +37,7 @@ combined script works far more reliably. If the TV is unreachable, wake it
 with the remote (open any app / play a video) and retry. A fresh
 `adb disconnect` + `adb connect` before a long script also helps.
 
-## Recapturing the baseline
+## Current measured results (2026-12-13)\n\nSee `reports/ab-comparison-20261213.md` for the controlled default-vs-optimized A/B. Across three 60-second idle windows per leg, optimized MemAvailable averaged 685,223 kB vs 613,599 kB default; the optimized restore-check averaged 658,669 kB. That is approximately 45–72 MB more available RAM. Idle CPU improvement was not established.\n\nPlayback total CPU was 21.41% (optimized clone), 26.03% (stock), and 23.19% (optimized restore check), but stock playback has only one sample, so treat performance as broadly equivalent rather than proven faster. Stock quality was set to Auto and the user confirmed 1080p playback; delivered resolution was not independently captured by the harness. Morphe was ad-free in recorded runs.\n\nThe benchmark uses `adb exec-out sh -c` (not `sh -s`). The harness requires exactly one connected device for automatic selection; specify a serial when more than one is connected.\n\n## Recapturing the baseline
 
 ```fish
 set ts (date +%Y%m%d-%H%M%S)
