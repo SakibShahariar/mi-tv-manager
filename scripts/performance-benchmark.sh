@@ -3,9 +3,9 @@
 #
 # Usage (Fedora host, sh or fish both fine):
 #   ./scripts/performance-benchmark.sh [adb-target] [window-seconds] [label]
-#     adb-target    serial or ip:port (default: first connected device;
-#                   if it looks like ip:port and is not connected, one
-#                   `adb connect` attempt is made)
+#     adb-target    serial or ip:port (default: exactly one connected
+#                   device; multiple devices require an explicit target;
+#                   network targets get one `adb connect` attempt)
 #     window-seconds  CPU sampling window (default 60, range 5..900)
 #     label         short suffix for the output directory (default "idle")
 #
