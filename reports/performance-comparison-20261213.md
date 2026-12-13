@@ -39,8 +39,10 @@ OPTB 658,669 kB (**+45–72 MB optimized, ranges non-overlapping**).
 Idle CPU: no proven difference (2.28 / 2.80 / 3.16%). Playback:
 clone total CPU 21.4% (OPT) / 23.2% (OPTB) vs stock 26.0% (DEF) —
 same range, no regression; ads: clone 0/4 runs, stock 1/1.
-Caveats (quality Auto vs 1080p manual, ad segment in DEF window,
-n=1 stock playback) are detailed in the A/B report.
+Caveats: stock quality was set to Auto but was user-confirmed playing
+at 1080p; the harness did not independently capture delivered-resolution
+telemetry. The DEF window included a pre-roll ad; stock playback n=1
+vs multiple optimized runs. See the A/B report.
 
 ## Confirmed improvements (state-verified, not vibe-verified)
 
