@@ -97,7 +97,10 @@ inflate it?** Both, in different places:
 
 ## Remaining acceptance tests (from Phase 6, none silently passed)
 
-Boot-to-HOME timing · HOME-button routing after reboot · HDMI/live-TV
-switching · phone casting · Bluetooth audio (if used) · overnight
-idle/ADB reachability · clone sign-in via MicroG · responsiveness
-timings (Phase 5 protocol in methodology doc).
+Done 2026-12-13 (`boot-test-20261213.md`): boot→ADB 17.3 s, HOME→
+Projectivy (adb-measured ~1.7 s, cf. 1.57 s median responsiveness),
+Wi-Fi reconnect ch36, BT remote auto-reconnect, clone launch,
+volume ✓, input switching ✓ (user-verified).
+Still open: phone casting (user skipped), Bluetooth audio (none
+paired), overnight idle/ADB reachability (next-morning check),
+clone sign-in via MicroG.
