@@ -1,8 +1,9 @@
 # Controlled A/B: default vs optimized — 2026-12-13
 
-Same video both sides: "Island || Antarctica Expedition, Ep-02 ||
+Same video across legs: "Island || Antarctica Expedition, Ep-02 ||
 Carcass…" (Salahuddin Sumon, `youtube.com/watch?v=WjV23J3fWLg`,
-34:02), 1080p. Same harness (`scripts/performance-benchmark.sh`),
+34:02). OPT used manual 1080p; DEF used Auto and was user-confirmed at
+1080p; the harness did not capture delivered-resolution telemetry. Same harness (`scripts/performance-benchmark.sh`),
 3×60 s idle windows + one 300 s playback window per side, kernel
 reboot + 15 min untouched settle before each idle series.
 
