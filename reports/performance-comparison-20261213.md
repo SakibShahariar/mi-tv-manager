@@ -1,9 +1,9 @@
 # Performance comparison — honest re-evaluation (2026-12-13)
 
 Detail: `evidence-quality-20261213.md`. Method for any future numbers:
-`measurement-methodology.md`. This report deliberately does **not**
-claim the controlled baseline or playback runs happened — both are
-blocked pending a wake-TV user session (see sibling reports).
+`measurement-methodology.md`. This report incorporates the completed controlled A/B, playback, responsiveness,
+and boot measurements collected on 2026-12-13. It distinguishes instrumented
+results from user-confirmed observations and remaining untested items.
 
 ## A. Historical baseline (2026-12-12, preliminary evidence)
 
@@ -66,13 +66,12 @@ difference, not proof of a playback-performance advantage.
 - Morphe clone: ad-free playback user-verified (functional, not perf).
 - Wi-Fi idle reachability over 13 min: 249/250 pings (functional).
 
-## Unproven improvements (plausible, not measured comparably)
+## Unproven or unmeasured areas
 
-- Idle MemAvailable increase (572→583–610 MB): single snapshots at
-  19 min vs 4–6 min uptime; swap/cache confounds fully cover the delta.
-- Idle CPU decrease: no matched windows; both eras measured ~0% for the
-  candidates — there was little idle CPU to reclaim.
-- Warm responsiveness was measured (see `responsiveness-20261213.md`):
+- Idle CPU improvement: not established by the controlled A/B; the means
+  (2.28%, 2.80%, 3.16%) are too close to attribute a reliable win.
+- Cold-launch performance and in-launcher drawer/navigation timing were
+  not measured. Warm responsiveness was measured (see `responsiveness-20261213.md`):
   HOME return median 1,566 ms by host-timed ADB (includes up to 0.4 s
   polling granularity and transport overhead); Settings warm-launch median
   306 ms. Projectivy/Morphe 0 ms TotalTime values were already-running
@@ -87,8 +86,9 @@ difference, not proof of a playback-performance advantage.
   matched runtime and foreground state.
 - /data free space *down* despite removals: 1.7 GB → 1.5–1.6 GB
   (clone 72 MB + MicroG 43 MB + Projectivy 11 MB installed).
-- TV still goes fully offline in deep overnight idle (observed next-day);
-  the 13-min Wi-Fi test does not cover this.
+- Deep-idle Wi-Fi/ADB silence was observed historically after long idle;
+  a new overnight stability check remains open, so current overnight
+  behavior is not yet re-verified.
 - Phone (TECNO CK7n) cannot hear the router's 5 GHz low band (ch36) and
   stays on 2.4 GHz — pre-existing hardware limitation, not a regression
   caused by the makeover; router DFS channels are refused by its driver
@@ -97,26 +97,21 @@ difference, not proof of a playback-performance advantage.
 ## Answer to the core question
 
 **Did the makeover genuinely improve performance, or did methodology
-inflate it?** Both, in different places:
-- *Real, verifiable:* less resident launcher-stack bloat (a whole
-  process eliminated), 21 fewer packages, halved transition animation,
-  ad-free playback, lighter package/settings surface. These are state
-  facts, not measurements.
-- *Inflated/unproven:* any numeric RAM/CPU "improvement" percentage from
-  2026-12-12. The deltas sit inside the uptime/cache/workload variance
-  of the methods used. Controlled idle now measures 3.8% total CPU and
-  537 MB MemAvailable at 17.8 h uptime (vs 572 MB at 19 min historically)
-  — the difference is aging/swap-fill, not regression or improvement.
-  Remaining gains are RAM residency (~10–30 MB PSS class) and
-  responsiveness feel — the latter still unquantified (no timings).
+inflate it?** The controlled A/B now demonstrates a real idle-memory
+improvement: approximately 45–72 MB more MemAvailable in the optimized
+legs than default, with non-overlapping sample ranges. The mechanism is
+consistent with the disabled Google launcher/recommendations stack being
+replaced by Projectivy. Idle CPU improvement was not established. Playback
+CPU was in the same broad range, and the stock n=1 sample is insufficient
+to claim the clone is faster. The older 2026-12-12 RAM/CPU deltas remain
+preliminary and should not be used as the proof; use the controlled A/B
+for the current claim. Responsiveness and boot timing now have measured
+warm-state results, but cold starts and drawer navigation remain untested.
 
-## Remaining acceptance tests (from Phase 6, none silently passed)
+## Remaining acceptance tests
 
-Done 2026-12-13 (`boot-test-20261213.md`): boot→ADB 17.3 s, HOME→
-Projectivy (adb-measured ~1.7 s, cf. 1.57 s median responsiveness),
-Wi-Fi reconnect ch36, BT remote auto-reconnect, clone launch,
-volume ✓, input switching ✓ (user-verified).
-Verified 2026-12-13: HDMI/input switching and volume/audio control;
-Bluetooth remote reconnection. Still open: phone casting (user skipped),
-Bluetooth audio device test, overnight idle/ADB reachability, and clone
-account sign-in via MicroG.
+Verified 2026-12-13: boot→ADB 17.3 s, HOME→Projectivy, Wi-Fi reconnect
+on ch36, Bluetooth remote reconnection, clone launch, volume/audio
+control, and HDMI/input switching. Still open: phone casting (user
+skipped), Bluetooth audio device test, overnight idle/ADB reachability,
+and clone account sign-in via MicroG.
