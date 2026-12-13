@@ -15,36 +15,44 @@ dumpsys-window idle top process 1.6%, playback (stock, unknown video)
 Limitations: evidence-quality #1–#10, #19. Treat as a snapshot of a
 dirty, mid-diagnostics system — not a controlled reference.
 
-## B. Current controlled baseline
+## B. Controlled steady-state reference
 
-**Collected 2026-12-13** (`controlled-baseline-20261213.md`): 3×60 s
-`/proc/stat`-delta windows, no reboot (uptime ~17.8 h steady state),
-Projectivy home foreground. Total CPU mean 3.81% (3.12–4.97),
-MemAvailable mean 536,687 kB (range ±5 MB), swap used ~189 MB,
-clone PSS 132.5 MB cached, Projectivy PSS 58.6 MB / CPU ~2.3%.
-This is now the reliable reference for future changes — at matched
-uptime/state only. It does not retroactively validate the Dec 12
-fresh-boot snapshots (583–610 MB at 4–19 min uptime): the ~40–70 MB
-gap is swap-fill/cache aging, demonstrated by the tight ranges here.
+A separate three-window idle reference was collected at approximately
+17.8 h uptime in `controlled-baseline-20261213.md`: total CPU mean
+3.81% (3.12–4.97), MemAvailable mean 536,687 kB (range ±5 MB), and
+swap used about 189 MB. This is useful only when comparing measurements
+at a similar uptime and state; it is not the default-vs-optimized A/B.
 
 ## C. Controlled A/B comparison
 
-**Done 2026-12-13** (`ab-comparison-20261213.md`): default state was
-temporarily restored (5 packages re-enabled, Google HOME, transition
-1.0, stock 7.28.301 reinstalled, clone/MicroG/Projectivy
-force-stopped), rebooted + 15-min settle, 3×60 s idle + 300 s playback
-of the same video (WjV23J3fWLg) — then optimized state restored and
-re-measured. Idle MemAvailable: DEF 613,599 kB vs OPT 685,223 /
-OPTB 658,669 kB (**+45–72 MB optimized, ranges non-overlapping**).
-Idle CPU: no proven difference (2.28 / 2.80 / 3.16%). Playback:
-clone total CPU 21.4% (OPT) / 23.2% (OPTB) vs stock 26.0% (DEF) —
-same range, no regression; ads: clone 0/4 runs, stock 1/1.
-Caveats: stock quality was set to Auto but was user-confirmed playing
-at 1080p; the harness did not independently capture delivered-resolution
-telemetry. The DEF window included a pre-roll ad; stock playback n=1
-vs multiple optimized runs. See the A/B report.
+**Completed 2026-12-13** (`ab-comparison-20261213.md`): default state
+was temporarily restored, rebooted and settled, measured with three
+60-second idle windows and one 300-second stock playback window; the
+optimized state was then restored and measured again.
 
-## Confirmed improvements (state-verified, not vibe-verified)
+| Metric | Optimized (OPT) | Default (DEF) | Optimized restore (OPTB) |
+|---|---:|---:|---:|
+| Idle MemAvailable mean | 685,223 kB | 613,599 kB | 658,669 kB |
+| Idle total CPU mean | 2.28% | 2.80% | 3.16% |
+| Playback total CPU | 21.41% | 26.03% | 23.19% |
+| Playback app PSS | 220,716 kB | 227,883 kB | 220,631 kB |
+
+Idle RAM is the strongest measured result: optimized runs had
+approximately **45–72 MB more MemAvailable** than DEF, with non-overlapping
+sample ranges. Idle CPU does not establish a reliable difference.
+Playback CPU is in the same broad range, but stock playback has n=1
+versus multiple optimized runs; do not call the clone faster based on
+these figures.
+
+Stock playback quality was set to Auto, and the user confirmed the
+video was playing at 1080p. The harness did not independently capture
+delivered-resolution telemetry. The stock run included a pre-roll ad;
+Morphe was ad-free in the recorded optimized runs. This is a functional
+difference, not proof of a playback-performance advantage.
+
+## Confirmed improvements (state-verified and measured)
+
+
 
 - Transition animation scale 1.0 → 0.5 — read-back verified.
 - 21 packages removed (3 user apps + 18 defaults), each `pm uninstall`
@@ -64,15 +72,19 @@ vs multiple optimized runs. See the A/B report.
   19 min vs 4–6 min uptime; swap/cache confounds fully cover the delta.
 - Idle CPU decrease: no matched windows; both eras measured ~0% for the
   candidates — there was little idle CPU to reclaim.
-- Navigation/launch responsiveness: never timed (#19). Animations at
-  0.5 may *feel* faster; no evidence quantifies it.
-- Boot time: never measured.
+- Warm responsiveness was measured (see `responsiveness-20261213.md`):
+  HOME return median 1,566 ms by host-timed ADB (includes up to 0.4 s
+  polling granularity and transport overhead); Settings warm-launch median
+  306 ms. Projectivy/Morphe 0 ms TotalTime values were already-running
+  tasks brought forward, not cold launches.
+- Boot-to-ADB measured at approximately 17.3 s (`boot-test-20261213.md`).
 
 ## Regressions / costs
 
-- Clone PSS while playing (207–220 MB) > stock's early sample (166 MB)
-  — confounded by runtime/cache, but the clone+MicroG stack (220+42 MB
-  PSS while playing, measured) is the heaviest resident cost on the TV.
+- Playback PSS in the controlled A/B: clone 220,716 kB vs stock
+  227,883 kB (one snapshot per playback leg; not a reliable memory win).
+  Morphe+MicroG remains a substantial resident stack; compare only at
+  matched runtime and foreground state.
 - /data free space *down* despite removals: 1.7 GB → 1.5–1.6 GB
   (clone 72 MB + MicroG 43 MB + Projectivy 11 MB installed).
 - TV still goes fully offline in deep overnight idle (observed next-day);
@@ -104,6 +116,7 @@ Done 2026-12-13 (`boot-test-20261213.md`): boot→ADB 17.3 s, HOME→
 Projectivy (adb-measured ~1.7 s, cf. 1.57 s median responsiveness),
 Wi-Fi reconnect ch36, BT remote auto-reconnect, clone launch,
 volume ✓, input switching ✓ (user-verified).
-Still open: phone casting (user skipped), Bluetooth audio (none
-paired), overnight idle/ADB reachability (next-morning check),
-clone sign-in via MicroG.
+Verified 2026-12-13: HDMI/input switching and volume/audio control;
+Bluetooth remote reconnection. Still open: phone casting (user skipped),
+Bluetooth audio device test, overnight idle/ADB reachability, and clone
+account sign-in via MicroG.
