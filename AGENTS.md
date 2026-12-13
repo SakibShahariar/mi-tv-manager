@@ -30,7 +30,7 @@ Read this file and `README.md` before touching the TV. Keep findings in
   `adb shell pm enable --user 0 com.google.android.tvlauncher`.
 - Do not change this configuration without explicit user approval.
 
-## Evidence and measurement
+## Performance objective\n\n- The primary evaluation target is **whole-TV performance**, not Morphe or YouTube playback in isolation. Evaluate idle memory/CPU, HOME and navigation responsiveness, app launch/switching, boot-to-usable time, and sustained stability.\n- YouTube playback is a secondary app-level workload. Keep its results separate from the overall TV-performance verdict; an app-level CPU/PSS comparison cannot establish a whole-TV speedup.\n- State changes and visual/functional improvements are not themselves performance measurements. Do not claim general speed gains without matched default-versus-optimized whole-TV measurements.\n\n## Evidence and measurement
 
 - Latest controlled A/B: `reports/ab-comparison-20261213.md`.
   Idle MemAvailable means: OPT 685,223 kB; DEF 613,599 kB;
