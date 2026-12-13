@@ -4,10 +4,10 @@ Working project for tuning a Xiaomi Mi TV P1 32 (`L32M6-6AEU`, device codename
 `volver` / `MiTV_MSSP2`) running Android 9 (API 28) on ARMv7 (`armeabi-v7a`),
 with ~1.4 GB RAM and 4.1 GB `/data` (1.7 GB free at first baseline).
 
-Goals: a smoother, simpler TV focused on YouTube, with performance first
-and essential TV functions preserved. The current configuration and safety
-constraints are documented in `AGENTS.md`; Morphe is already installed and
-is the active YouTube app.
+Goal: improve the **whole TV experience and performance**, while preserving
+essential TV functions. YouTube is the primary streaming workload, but
+Morphe-versus-stock playback is only a secondary app-level check. The current
+configuration and safety constraints are documented in `AGENTS.md`.
 
 ## Layout
 
