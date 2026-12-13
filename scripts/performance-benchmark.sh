@@ -66,7 +66,7 @@ case "$HZ" in ''|*[!0-9]*) HZ=100 ;; esac
 
 PKGS="com.spocky.projengmenu com.google.android.youtube.tv.morphe app.revanced.android.gms com.google.android.gms com.google.android.tvlauncher com.google.android.tvrecommendations com.mitv.tvhome.atv com.mitv.tvhome.michannel com.google.android.youtube.tv com.xiaomi.mitv.updateservice com.google.android.katniss com.google.android.apps.mediashell com.android.systemui org.smarttube.stable"
 # CPU/PSS tracking adds known sub-processes (pidof matches full cmdline)
-CPU_PKGS="$PKGS com.google.android.gms.unstable app.revanced.android.gms:persistent com.google.android.katniss:search com.google.android.katniss:interactor"
+CPU_PKGS="$PKGS com.google.android.gms.unstable app.revanced.android.gms:persistent com.google.android.katniss:search com.google.android.katniss:interactor media.codec surfaceflinger"
 KEYPKGS="com.spocky.projengmenu com.google.android.youtube.tv.morphe com.google.android.tvlauncher com.google.android.tvrecommendations com.mitv.tvhome.atv com.google.android.youtube.tv"
 ERRS=""
 
@@ -184,7 +184,7 @@ PKG_JSON=""
 for p in $PKGS; do
   path=$(pm path "$p" 2>/dev/null | head -n 1)
   if [ -n "$path" ]; then inst=true; else inst=false; fi
-  case " $DISABLED_LIST " in *"package:$p "*) dis=true ;; *) dis=false ;; esac
+  if printf '%s\n' "$DISABLED_LIST" | grep -qx "package:$p"; then dis=true; else dis=false; fi
   en="null"
   if [ "$inst" = "true" ]; then
     case " $KEYPKGS " in *" $p "*)

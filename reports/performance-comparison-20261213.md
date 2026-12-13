@@ -29,11 +29,16 @@ gap is swap-fill/cache aging, demonstrated by the tight ranges here.
 
 ## C. Controlled A/B comparison
 
-**Unavailable.** Stock-vs-clone was never run with the same video,
-resolution, window, or uptime; stock is now uninstalled (user 0) and
-restoring it needs explicit approval. Historical playback percentages
-(51% stock / 46% clone, different windows & videos) support only the
-weak claim "clone playback CPU is in the same range as stock's was".
+**Unavailable for stock-vs-clone.** Stock-vs-clone was never run with
+the same video, resolution, window, or uptime; stock is now uninstalled
+(user 0) and restoring it needs explicit approval. Historical playback
+percentages (51% stock / 46% clone, different windows & videos) support
+only the weak claim "clone playback CPU is in the same range as stock's
+was". A clone-only controlled run now exists (2026-12-13, 5-min window:
+total CPU 20.74% of 4 cores, clone 28.6% of 1 core, no ads/stalls
+user-observed — `playback-benchmark-20261213.md`); it establishes
+clone-vs-idle cost (+~17 pts total CPU, −77 MB MemAvailable), not
+clone-vs-stock.
 
 ## Confirmed improvements (state-verified, not vibe-verified)
 
