@@ -1,0 +1,16 @@
+{
+  "schema": "mi-tv-benchmark/1",
+  "timestamp_device": "2026-12-13T16:00:00+0600",
+  "uptime_sec": 1121,
+  "window_sec": 60,
+  "user_hz": 100,
+  "device": {"model": "MiTV-MSSP2", "device": "volver", "android_release": "9", "sdk": "28", "fingerprint": "Xiaomi/volver/volver:9/PI/6305:user/release-keys", "kernel": "4.9.118+"},
+  "cpu": {"total_pct": 2.08, "per_process_pct": {"com.spocky.projengmenu": 0.75, "com.google.android.youtube.tv.morphe": 0.00, "app.revanced.android.gms": 0.00, "com.google.android.gms": 0.03, "com.google.android.tvlauncher": 0.00, "com.google.android.tvrecommendations": 0.00, "com.mitv.tvhome.atv": 0.00, "com.mitv.tvhome.michannel": 0.00, "com.google.android.youtube.tv": 0.00, "com.xiaomi.mitv.updateservice": 0.03, "com.google.android.katniss": 0.00, "com.google.android.apps.mediashell": 0.08, "com.android.systemui": 0.00, "org.smarttube.stable": 0.00, "com.google.android.gms.unstable": 0.00, "app.revanced.android.gms:persistent": 0.00, "com.google.android.katniss:search": 0.00, "com.google.android.katniss:interactor": 0.00, "media.codec": 0.00, "surfaceflinger": 0.15}},
+  "memory_kb": {"total": 1449632, "available": 672488, "free": 122252, "buffers": 16000, "cached": 590620, "swap_total": 204796, "swap_free": 151924, "swap_used": 52872},
+  "storage": {"data_total_kb": 4298688, "data_used_kb": 2468376, "data_avail_kb": 1725252, "data_used_pct": 57.4},
+  "pss_kb": {"com.spocky.projengmenu": 30949, "com.google.android.gms": 94378, "com.xiaomi.mitv.updateservice": 41529, "com.google.android.apps.mediashell": 21825, "com.android.systemui": 19628, "com.google.android.gms.unstable": 48295, "surfaceflinger": 4391},
+  "wifi": {"ssid": "Sakib 5G", "frequency_mhz": 5180, "rssi_dbm": -28, "link_speed_mbps": 390},
+  "animations": {"window_scale": "0.5", "transition_scale": "0.5", "animator_scale": "0.5", "screen_off_timeout_ms": "600000"},
+  "packages": {"com.spocky.projengmenu": {"installed": true, "disabled_user0": false, "enabled": 0}, "com.google.android.youtube.tv.morphe": {"installed": true, "disabled_user0": false, "enabled": 0}, "app.revanced.android.gms": {"installed": true, "disabled_user0": false, "enabled": null}, "com.google.android.gms": {"installed": true, "disabled_user0": false, "enabled": null}, "com.google.android.tvlauncher": {"installed": true, "disabled_user0": true, "enabled": 3}, "com.google.android.tvrecommendations": {"installed": true, "disabled_user0": true, "enabled": 3}, "com.mitv.tvhome.atv": {"installed": true, "disabled_user0": true, "enabled": 3}, "com.mitv.tvhome.michannel": {"installed": true, "disabled_user0": true, "enabled": null}, "com.google.android.youtube.tv": {"installed": false, "disabled_user0": false, "enabled": null}, "com.xiaomi.mitv.updateservice": {"installed": true, "disabled_user0": false, "enabled": null}, "com.google.android.katniss": {"installed": true, "disabled_user0": false, "enabled": null}, "com.google.android.apps.mediashell": {"installed": true, "disabled_user0": false, "enabled": null}, "com.android.systemui": {"installed": true, "disabled_user0": false, "enabled": null}, "org.smarttube.stable": {"installed": true, "disabled_user0": false, "enabled": null}},
+  "errors": ["loadavg_permission_denied", "thermalservice_dump_empty"]
+}

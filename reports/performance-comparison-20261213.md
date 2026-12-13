@@ -29,17 +29,18 @@ gap is swap-fill/cache aging, demonstrated by the tight ranges here.
 
 ## C. Controlled A/B comparison
 
-**Unavailable for stock-vs-clone.** Stock-vs-clone was never run with
-the same video, resolution, window, or uptime; stock is now uninstalled
-(user 0) and restoring it needs explicit approval. Historical playback
-percentages (51% stock / 46% clone, different windows & videos) support
-only the weak claim "clone playback CPU is in the same range as stock's
-was". Clone-only controlled runs now exist (2026-12-13, 3×5-min:
-total CPU mean 22.80% of 4 cores, clone 31.8% of 1 core, codec 25.6%,
-no ads/stalls in any run, user-observed —
-`playback-benchmark-20261213.md`); they establish clone-vs-idle cost
-(+~19 pts total CPU, −86 MB MemAvailable vs controlled idle), not
-clone-vs-stock.
+**Done 2026-12-13** (`ab-comparison-20261213.md`): default state was
+temporarily restored (5 packages re-enabled, Google HOME, transition
+1.0, stock 7.28.301 reinstalled, clone/MicroG/Projectivy
+force-stopped), rebooted + 15-min settle, 3×60 s idle + 300 s playback
+of the same video (WjV23J3fWLg) — then optimized state restored and
+re-measured. Idle MemAvailable: DEF 613,599 kB vs OPT 685,223 /
+OPTB 658,669 kB (**+45–72 MB optimized, ranges non-overlapping**).
+Idle CPU: no proven difference (2.28 / 2.80 / 3.16%). Playback:
+clone total CPU 21.4% (OPT) / 23.2% (OPTB) vs stock 26.0% (DEF) —
+same range, no regression; ads: clone 0/4 runs, stock 1/1.
+Caveats (quality Auto vs 1080p manual, ad segment in DEF window,
+n=1 stock playback) are detailed in the A/B report.
 
 ## Confirmed improvements (state-verified, not vibe-verified)
 
