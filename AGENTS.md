@@ -1,64 +1,80 @@
 # Agent instructions — Mi TV Manager
 
-Read this file and `README.md` before touching the TV. Keep all findings in
-`reports/` and every change in `changes/CHANGELOG.md` so future sessions
-don't repeat diagnostics.
+Read this file and `README.md` before touching the TV. Keep findings in
+`reports/` and every TV modification in `changes/CHANGELOG.md`.
 
 ## Device
 
-- Xiaomi Mi TV P1 32, model `L32M6-6AEU` (ADB product model `MiTV_MSSP2`,
-  device `volver`), Android 9 / API 28, ARMv7 (`armeabi-v7a,armeabi` only).
-- ~1.4 GB RAM, 4.1 GB `/data` (1.7 GB free at first baseline), 200 MB swap.
-- Default HOME: `com.google.android.tvlauncher/.MainActivity`.
-  Xiaomi launcher `com.mitv.tvhome.atv` is also installed — do **not** assume
-  it's unused just because Google's launcher is default.
-- TV IP changes across reboots (was `.107`, then `.102`). Discover/verify it
-  each session; MAC `60:1d:9d:fa:ce:40`, SSID `Sakib 5g`, RSSI about −31 dBm.
+- Xiaomi Mi TV P1 32, retail model `L32M6-6AEU`, ADB model
+  `MiTV-MSSP2`, device `volver`; Android 9 / API 28, ARMv7.
+- Approximately 1.4 GB RAM, 4.1 GB `/data`, approximately 200 MB swap.
+- Host: Fedora, shell: fish. Host commands must be fish-compatible;
+  device scripts must be POSIX `sh`.
+- TV IP changes across reboots. Always inspect `adb devices`; never
+  assume a remembered IP or serial is current.
 
-## Known behaviour
+## Current user-approved configuration (verified 2026-12-13)
 
-- With YouTube playing: ~51% CPU. SmartTube playing: `media.codec` ~40%,
-  SmartTube ~28.5%, ~270 MB PSS. Both video apps stopped: ~350% idle CPU,
-  ~572 MB RAM available. `system_server` is the busiest idle process (~19%).
-- TV Wi-Fi dozes hard when idle: ARP can go silent, `adb shell` hangs, ping
-  latency 200–1270 ms when waking. Prefer one combined
-  `adb exec-out sh -c '<script>'` run; wake the TV with the remote when ADB
-  can't reach it. `wifi_suspend_optimizations_enabled` was set to `0` and
-  `wifi_sleep_policy` is `2`; screen timeout is 10 min (600000 ms).
-- `/proc/loadavg` is permission-denied for shell; `/proc/pressure/cpu`
-  doesn't exist; `dumpsys thermalservice` returns nothing. All normal here.
+- Projectivy Launcher 4.74 is the default HOME. Google TV launcher
+  (`com.google.android.tvlauncher`) is disabled, not uninstalled.
+- PatchWall components are disabled.
+- Morphe-patched YouTube TV clone:
+  `com.google.android.youtube.tv.morphe`, version 7.31.300,
+  patched with ajstrick81 Android TV patches 1.65.0.
+- MicroG-RE package: `app.revanced.android.gms`. Account sign-in
+  has not been verified; do not claim it works.
+- Stock YouTube (`com.google.android.youtube.tv`) was uninstalled
+  for user 0 at the user's explicit request. Restore only with approval:
+  `adb shell pm install-existing --user 0 com.google.android.youtube.tv`.
+- Roll back Projectivy HOME by enabling Google launcher:
+  `adb shell pm enable --user 0 com.google.android.tvlauncher`.
+- Do not change this configuration without explicit user approval.
 
-## Plan
+## Evidence and measurement
 
-1. **Baseline** — timestamped report in `reports/` + package-state backup in
-   `backups/` before any modification.
-2. **Safe tuning** — one reversible change at a time, measured before/after
-   (animations first: transition 1.0 → 0.5). Ask the user before disabling
-   anything or anything needing confirmation. Never bulk-disable.
-3. **Launcher** — investigate Google launcher/recommendations cost; evaluate
-   Projectivy (`com.spocky.projengmenu`) as a *tested alternative* before
-   switching defaults; keep stock launcher installed/recoverable.
-4. **Verify** — CPU/RAM/storage before/after; remote input; audio, Wi-Fi,
-   Bluetooth, live TV, HDMI, casting. Revert regressions.
-5. **YouTube Morphe (later, not yet)** — inspect YouTube/WebView versions,
-   MicroG requirements, ARMv7 and Android TV patch compatibility
-   (https://github.com/ajstrick81/morphe-androidtv-patches), keep official
-   YouTube, separate install/rollback plan.
+- Latest controlled A/B: `reports/ab-comparison-20261213.md`.
+  Idle MemAvailable means: OPT 685,223 kB; DEF 613,599 kB;
+  OPTB restore-check 658,669 kB (three 60 s windows per leg).
+  Optimized idle RAM advantage was approximately 45–72 MB.
+- Idle CPU difference was not established: means 2.28%, 2.80%, 3.16%.
+- Playback CPU was same broad range: optimized clone 21.41% and
+  23.19% total CPU vs stock 26.03%; stock playback n=1 vs multiple
+  optimized runs, so this is indicative, not statistical proof.
+- Stock quality setting was Auto, but the user confirmed the video was
+  playing at 1080p. The harness did not independently record delivered
+  resolution. Never describe stock resolution as unknown or claim telemetry
+  independently verified it.
+- Morphe playback was ad-free in recorded runs; stock had an ad in its
+  single recorded A/B run.
+- Boot-to-ADB was approximately 17.3 s. Responsiveness, boot and stability
+  details are in their timestamped reports. Overnight stability, casting,
+  MicroG sign-in and some peripherals remain unverified; check the latest
+  reports before making claims.
 
-## Hard safety rules
+## Safety rules
 
-No root · no bootloader unlock · no flashing · no factory reset · no blind
-debloating · never disable Play Services, firmware updates, Bluetooth,
-audio, tuner, input, SystemUI or drawing components · no deleting app data
-as a shortcut · no aggressive background limits · no hidden kernel changes
-without demonstrated need · never uninstall stock launcher or official
-YouTube. Prefer `pm disable-user --user 0 <pkg>` for a *verified* candidate
-only, recording the exact command and its restore command in
-`changes/CHANGELOG.md`.
+- No root, bootloader unlock, flashing, factory reset, blind debloating,
+  data clearing, aggressive background limits or hidden kernel changes.
+- Never disable Play Services, firmware updates, Bluetooth, audio, tuner,
+  input, SystemUI or drawing components.
+- Never uninstall stock launcher. Stock YouTube is currently absent for
+  user 0; do not restore or modify it without approval.
+- Never modify TV packages, settings, launcher, network, or reboot it
+  without explicit approval. Repository/documentation work is allowed.
+- Never run another optimization experiment on the TV unless the user
+  explicitly asks for it and approves the proposed changes.
+- Preserve raw benchmark JSON and historical reports. Corrections belong
+  in explanatory reports; do not rewrite measurements or fabricate data.
 
-## Working style
+## Repository workflow
 
-Inspect before modifying. Work continuously through the plan; keep
-findings/decisions documented in this project. Host is Fedora with **fish**
-as the shell — write host-side instructions in fish syntax. Device scripts
-are POSIX `sh` sent via `adb exec-out`.
+- Inspect the current default branch and latest commit before writing.
+- Work directly on `main` unless the user asks otherwise; do not create
+  temporary branches or PRs for routine corrections.
+- Fetch each file immediately before editing; use its current blob SHA.
+- Keep changes focused, preserve history, and use issue references in
+  commits when an issue exists.
+- Run shell syntax checks and tests for scripts where possible. Clearly
+  distinguish tests actually run from static review.
+- Verify the resulting commit and CI after writes.
+- Do not claim TV-side verification from repository-only access.
