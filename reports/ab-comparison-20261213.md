@@ -19,8 +19,9 @@ reboot + 15 min untouched settle before each idle series.
   ~0; they were not running in the Dec 12 baseline either), clone/
   MicroG/Projectivy files remained installed but force-stopped
   (Projectivy still showed 13,255 kB PSS in DEF idle — boot-time
-  resident stub), DEF playback quality was Auto (not recorded) vs
-  manual 1080p on OPT side, DEF window included a pre-roll ad.
+  resident stub), DEF playback was set to Auto and was user-confirmed playing at 1080p;
+  the harness did not independently capture delivered-resolution telemetry.
+  DEF window included a pre-roll ad.
 - **OPTB**: optimized restored (5 re-disabled, transition 0.5, stock
   uninstalled), rebooted, settled, idle optb1–3 (uptime 17–19 min),
   playback optbplay (deep-linked same video, position 0).
@@ -41,7 +42,7 @@ reboot + 15 min untouched settle before each idle series.
 
 ## Playback results (300 s, same video)
 
-| Metric | OPT (clone, 1080p) | DEF (stock, auto) | OPTB (clone, deeplink) |
+| Metric | OPT (clone, 1080p) | DEF (stock, 1080p user-confirmed; Auto setting) | OPTB (clone, deeplink) |
 |---|---|---|---|
 | Total CPU % | 21.41 | 26.03 | 23.19 |
 | App CPU % (1 core) | 27.11 | 33.40 | 28.50 |
@@ -85,8 +86,9 @@ Wi-Fi identical throughout (Sakib 5G ch36, −27/−28 dBm).
 
 ## Remaining gaps
 
-- Playback quality actually delivered on DEF (Auto) unrecorded; segment
-  of video differs (DEF from 0:00 incl. ad, OPT from ~0:42, OPTB from 0).
+- DEF delivered resolution is user-confirmed 1080p; Auto was selected.
+  The harness did not independently capture resolution telemetry. Video
+  segments differ (DEF from 0:00 incl. ad, OPT from ~0:42, OPTB from 0).
 - Single DEF playback run (n=1) vs OPT n=3+1 — playback A/B is
   indicative, not statistical proof. Idle A/B (n=3+3+3) is the strong part.
 - Overnight stability, casting, BT audio, clone sign-in still open.
