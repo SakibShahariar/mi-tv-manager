@@ -127,3 +127,32 @@ still not run, needs a user-present session). See
 `reports/performance-comparison-20261213.md` for confirmed vs unproven
 vs regressed items, and `reports/measurement-methodology.md` +
 `reports/benchmark-limitations.md` for the replacement protocol.
+
+
+## Audit corrections — 2026-12-13
+
+The earlier sections above are historical snapshots and must not be read as
+the current state. The current verified configuration is Projectivy HOME,
+Google TV launcher disabled (not uninstalled), PatchWall disabled, Morphe
+YouTube clone active, MicroG-RE installed, and stock YouTube uninstalled for
+user 0 at the user's request. See `AGENTS.md` and the latest CHANGELOG
+entries for rollback details.
+
+The controlled A/B now exists: `reports/ab-comparison-20261213.md`.
+Across three 60-second idle windows per leg, optimized MemAvailable averaged
+685,223 kB vs 613,599 kB default; the optimized restore-check averaged
+658,669 kB. Idle CPU did not show a reliable improvement. Playback CPU was
+21.41% and 23.19% for optimized clone vs 26.03% stock, but stock playback
+has n=1; do not claim a statistically established playback performance win.
+
+**Stock playback resolution correction:** stock YouTube's quality setting
+was Auto, and the user confirmed the video was playing at 1080p. The harness
+did not independently capture delivered-resolution telemetry. Do not call
+the delivered resolution unknown; distinguish user confirmation from
+instrumented telemetry.
+
+The benchmark transport is `adb exec-out sh -c` with an embedded command
+string, not `sh -s`. The old README/AGENTS plan text is superseded by the
+current-state guidance. Remaining unverified items include overnight
+stability, phone casting, MicroG account sign-in and any peripheral test
+not explicitly recorded in the latest reports.
