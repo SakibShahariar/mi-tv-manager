@@ -29,21 +29,29 @@ if [ "$WINDOW" -lt 5 ] || [ "$WINDOW" -gt 900 ]; then
   echo "window must be 5..900 seconds" >&2; exit 2
 fi
 
-# --- ADB connectivity precheck (single attempt, no retry loops) ---
+# --- ADB connectivity precheck (single attempt; never guess) ---
 if [ -n "$TARGET" ]; then
   case "$TARGET" in
     *:*) adb connect "$TARGET" >/dev/null 2>&1 || true ;;
   esac
-fi
-STATE=$(adb get-state 2>/dev/null || true)
-if [ "$STATE" != "device" ]; then
-  if [ -z "$TARGET" ]; then
-    TARGET=$(adb devices 2>/dev/null | awk 'NR>1 && $2=="device" {print $1; exit}')
-  fi
-  if [ -z "$TARGET" ] || [ "$(adb -s "$TARGET" get-state 2>/dev/null || true)" != "device" ]; then
-    echo "BLOCKED: no ADB device available (target='${TARGET:-none}'). TV asleep/offline? Wake it and retry." >&2
+  if [ "$(adb -s "$TARGET" get-state 2>/dev/null || true)" != "device" ]; then
+    echo "BLOCKED: requested ADB target '$TARGET' is not in device state." >&2
     exit 3
   fi
+else
+  # Count only fully-authorized devices. Offline/unauthorized entries do not
+  # qualify. Refuse multiple devices instead of silently selecting the first.
+  DEVICES=$(adb devices 2>/dev/null | awk 'NR > 1 && $2 == "device" {print $1}')
+  DEVICE_COUNT=$(printf '%s\n' "$DEVICES" | awk 'NF {n++} END {print n+0}')
+  if [ "$DEVICE_COUNT" -eq 0 ]; then
+    echo "BLOCKED: no ADB device available. Wake the TV and retry, or pass its serial." >&2
+    exit 3
+  elif [ "$DEVICE_COUNT" -gt 1 ]; then
+    echo "BLOCKED: $DEVICE_COUNT ADB devices are connected; pass an explicit serial." >&2
+    printf '%s\n' "$DEVICES" >&2
+    exit 3
+  fi
+  TARGET=$(printf '%s\n' "$DEVICES" | awk 'NF {print; exit}')
 fi
 
 TS=$(date +%Y%m%d-%H%M%S)
