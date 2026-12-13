@@ -1,0 +1,70 @@
+--- com.amazon.amazonvideo.livingroom pid=
+ls: /data/app/com.amazon.amazonvideo.livingroom-ANotXldTy807-CBGSA07nA==/base.apk package:/data/app/com.amazon.amazonvideo.livingroom-ANotXldTy807-CBGSA07nA==/split_config.armeabi_v7a.apk package:/data/app/com.amazon.amazonvideo.livingroom-ANotXldTy807-CBGSA07nA==/split_config.en.apk package:/data/app/com.amazon.amazonvideo.livingroom-ANotXldTy807-CBGSA07nA==/split_config.tvdpi.apk: No such file or directory
+    versionCode=606024130 minSdk=21 targetSdk=35
+--- com.google.android.play.games pid=
+ls: /data/app/com.google.android.play.games-vjqgGxSgClgqlJiNEVY6Dg==/base.apk package:/data/app/com.google.android.play.games-vjqgGxSgClgqlJiNEVY6Dg==/split_config.en.apk package:/data/app/com.google.android.play.games-vjqgGxSgClgqlJiNEVY6Dg==/split_config.tvdpi.apk: No such file or directory
+    versionCode=722271470 minSdk=24 targetSdk=37
+--- com.google.android.videos pid=
+-rw-r--r-- 1 root root 17M 2008-12-31 22:00 /system/app/VideosPano/VideosPano.apk
+    versionCode=42356859 minSdk=23 targetSdk=29
+--- com.xiaomi.mimusic2 pid=
+-rw-r--r-- 1 root root 25M 2008-12-31 22:00 /system/priv-app/TVMusic/TVMusic.apk
+    versionCode=51 minSdk=24 targetSdk=28
+--- com.mitv.gallery pid=
+-rw-r--r-- 1 root root 28M 2008-12-31 22:00 /system/priv-app/MiTVGallery/MiTVGallery.apk
+    versionCode=130 minSdk=18 targetSdk=28
+--- com.mitv.videoplayer pid=
+-rw-r--r-- 1 system system 20M 2026-11-28 21:34 /data/app/com.mitv.videoplayer-B-HJeXwfYXTuDb1X9Hjsgw==/base.apk
+    versionCode=322 minSdk=21 targetSdk=26
+--- com.xiaomi.mitv.mediaexplorer pid=
+-rw-r--r-- 1 root root 7.9M 2008-12-31 22:00 /system/priv-app/TVMediaExplorer/TVMediaExplorer.apk
+    versionCode=157 minSdk=21 targetSdk=28
+--- com.google.android.youtube.tvmusic pid=
+-rw-r--r-- 1 system system 2.5M 2026-09-12 21:13 /data/app/com.google.android.youtube.tvmusic-QrUVxN9E9fUQ20XGpUTeyw==/base.apk
+    versionCode=112007300 minSdk=24 targetSdk=36
+--- com.xiaomi.statistic pid=
+-rw-r--r-- 1 root root 17K 2008-12-31 22:00 /system/app/MiTVStat/MiTVStat.apk
+    versionCode=2 minSdk=26 targetSdk=29
+--- com.netflix.ninja pid=5407
+-rw-r--r-- 1 system system 43M 2026-10-22 05:00 /data/app/com.netflix.ninja-JPLEnlq_MhnGHxM_-DEIKw==/base.apk
+    versionCode=12041 minSdk=22 targetSdk=31
+--- com.mstar.netflixobserver pid=3969
+-rw-r--r-- 1 root root 1.0M 2008-12-31 22:00 /system/app/MNetflixObserver/MNetflixObserver.apk
+    versionCode=28 minSdk=28 targetSdk=28
+--- org.chromium.webview_shell pid=
+-rw-r--r-- 1 root root 25K 2008-12-31 22:00 /system/app/Browser2/Browser2.apk
+    versionCode=1 minSdk=19 targetSdk=24
+--- com.android.htmlviewer pid=
+-rw-r--r-- 1 root root 16K 2008-12-31 22:00 /system/app/HTMLViewer/HTMLViewer.apk
+    versionCode=28 minSdk=23 targetSdk=23
+--- com.xm.webcontent pid=
+-rw-r--r-- 1 system system 648K 2026-12-10 16:32 /data/app/com.xm.webcontent-HoqJ_Xvy4WjQPdN5vn4eoQ==/base.apk
+    versionCode=108 minSdk=23 targetSdk=29
+--- com.xiaomi.floatingframe pid=
+-rw-r--r-- 1 root root 4.6M 2008-12-31 22:00 /system/app/FloatingFrame/FloatingFrame.apk
+    versionCode=1 minSdk=23 targetSdk=28
+--- com.google.android.feedback pid=
+-rw-r--r-- 1 root root 791K 2008-12-31 22:00 /system/priv-app/GoogleFeedback/GoogleFeedback.apk
+    versionCode=28 minSdk=23 targetSdk=23
+--- com.google.android.tv.bugreportsender pid=
+-rw-r--r-- 1 root root 1.5M 2008-12-31 22:00 /system/app/BugReportSender/BugReportSender.apk
+    versionCode=28 minSdk=24 targetSdk=24
+--- com.xiaomo.tv.milegal pid=
+-rw-r--r-- 1 root root 668K 2008-12-31 22:00 /system/app/milegal/milegal.apk
+    versionCode=28 minSdk=28 targetSdk=28
+--- mitv.dream NOT INSTALLED
+--- com.android.dreams.basic pid=
+-rw-r--r-- 1 root root 33K 2008-12-31 22:00 /system/app/BasicDreams/BasicDreams.apk
+    versionCode=28 minSdk=28 targetSdk=28
+--- android.autoinstalls.config.xiaomi.amelie pid=
+-rw-r--r-- 1 root root 8.3K 2008-12-31 22:00 /system/app/PlayAutoInstallConfig/PlayAutoInstallConfig.apk
+    versionCode=1 minSdk=16 targetSdk=28
+--- com.mediatek.twoworlds.test.fapi pid=
+-rw-r--r-- 1 root root 852K 2021-04-20 23:51 /product/app/MtkTvFApiTest/MtkTvFApiTest.apk
+    versionCode=28 minSdk=28 targetSdk=28
+--- com.google.android.speech.pumpkin pid=
+-rw-r--r-- 1 root root 1.9M 2008-12-31 22:00 /system/app/Pumpkin/Pumpkin.apk
+    versionCode=1 minSdk=16 targetSdk=16
+--- com.mitv.tvhome.michannel pid=
+-rw-r--r-- 1 system system 6.5M 2026-09-09 17:28 /data/app/com.mitv.tvhome.michannel-s2ShS4DXakomX_yV7s5eFw==/base.apk
+    versionCode=19 minSdk=21 targetSdk=26

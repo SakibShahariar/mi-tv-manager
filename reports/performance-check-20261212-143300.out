@@ -1,0 +1,73 @@
+===== TIME / UPTIME =====
+Sat Dec 12 14:33:01 +06 2026
+ 14:33:01 up 42 min,  0 users,  load average: 109.38, 109.87, 102.48
+resumed:     mResumedActivity: ActivityRecord{43e66dd u0 com.google.android.youtube.tv.morphe/com.google.android.apps.youtube.tv.activity.MainActivity t213}
+===== MEMORY =====
+MemTotal:        1449632 kB
+MemFree:           71552 kB
+MemAvailable:     465244 kB
+Cached:           456692 kB
+SwapCached:         1836 kB
+SwapTotal:        204796 kB
+SwapFree:          11252 kB
+===== STORAGE =====
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/block/mmcblk0p37 4.1G  2.3G  1.6G  60% /data
+===== ANIMATIONS =====
+window=0.5 transition=0.5 animator=0.5 screen_off_ms=600000
+===== PSS KEY PROCESSES =====
+    207,321K: com.google.android.youtube.tv.morphe (pid 8304 / activities)
+     52,349K: system (pid 2694)
+     36,635K: com.spocky.projengmenu (pid 4018 / activities)
+     22,133K: com.mitv.tvhome.atv (pid 5283)
+     16,297K: com.google.android.tvrecommendations (pid 4185)
+      4,435K: surfaceflinger (pid 2579)
+===== TOP PROCESSES (sample 2 of 2, 5s apart) =====
+Mem:   1449632k total,  1383204k used,    66428k free,    13252k buffers
+Swap:   204796k total,   193540k used,    11256k free,   456704k cached
+400%cpu  30%user   0%nice  65%sys 305%idle   0%iow   0%irq   0%sirq   0%host
+  PID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ ARGS                       
+ 9118 shell        20   0 5.8M 3.2M 2.6M R 27.0   0.2   0:00.13 top -b -n 2 -d 5 -m 15
+ 2760 mediacodec   20   0 308M 9.2M 7.8M S 27.0   0.6   2:08.04 media.codec hw/android.hardware.media.omx@1.0-service
+ 8304 u0_a74       12  -8 1.6G 248M 107M S 16.2  17.5   3:56.97 com.google.android.youtube.tv.morphe
+  855 root         RT   0    0    0    0 S  8.1   0.0   1:31.44 [cfinteractive]
+ 2579 system       -2  -8 287M 9.0M 7.4M R  5.4   0.6   4:00.22 surfaceflinger
+ 3413 root         20   0 531M 3.3M 3.2M S  2.7   0.2   0:16.14 teatro_tv_browser
+ 3025 root         20   0 1.2G 4.5M 3.7M S  2.7   0.3   0:28.82 dtv_svc --am -input_fifo
+ 2577 audioserver  20   0  64M 5.7M 4.6M S  2.7   0.4   0:28.98 audioserver
+ 2564 audioserver  20   0 266M 6.0M 5.7M S  2.7   0.4   0:22.24 mstar.hardware.audio@2.0-service
+ 2559 system       -3 -16 305M 7.2M 6.6M S  2.7   0.5   1:33.28 android.hardware.graphics.composer@2.2-service
+ 9119 shell        20   0 5.8M 3.0M 2.5M S  0.0   0.2   0:00.01 tail -n 19
+ 9093 shell        20   0 4.4M 2.4M 2.0M S  0.0   0.1   0:00.02 [7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27msh -c echo "===== TIME / UPTIME ====="[7m^J[27mdate; uptime[7m^J[27mecho -n "resumed: "[7m^J[27mdumpsys activity activities 2>/dev/null | grep -m1 mResumedActivity[7m^J[27m[7m^J[27mecho "===== MEMORY ====="[7m^J[27mgrep -E "MemTotal|MemFree|MemAvailable|SwapTotal|SwapFree|Cached" /proc/meminfo[7m^J[27m[7m^J[27mecho "===== STORAGE ====="[7m^J[27mdf -h /data[7m^J[27m[7m^J[27mecho "===== ANIMATIONS ====="[7m^J[27mecho "window=$(settings get global window_animation_scale) transition=$(settings get global transition_animation_scale) animator=$(settings get global animator_duration_scale) screen_off_ms=$(settings get system screen_off_timeout)"[7m^J[27m[7m^J[27mecho "===== PSS KEY PROCESSES ====="[7m^J[27mdumpsys meminfo 2>/dev/null | head -n 45 | grep -E "projengmenu|youtube|tvrecommendations|tvhome|smarttube|netflix|system \(|surfaceflinger" | head -n 15[7m^J[27m[7m^J[27mecho "===== TOP PROCESSES (sample 2 of 2, 5s apart) ====="[7m^J[27mtop -b -n 2 -d 5 -m 15 | tail -n 19[7m^J[27m[7m^J[27mecho "===== CPUINFO WINDOW ====="[7m^J[27mdumpsys cpuinfo 2>/dev/null | head -n 20[7m^J[27m[7m^J[27mecho "===== PACKAGES ====="[7m^J[27mecho -n "total="; pm list packages | wc -l[7m^J[27mecho -n "user="; pm list packages -3 | wc -l[7m^J[27mecho "disabled:"; pm list packages -d[7m^J[27mecho -n "clone pid="; pidof com.google.android.youtube.tv.morphe[7m^J[27mecho -n "stock youtube pid="; pidof com.google.android.youtube.tv[7m^J[27mecho "(empty pid = not running)"
+ 9091 shell        20   0 4.4M 2.4M 2.0M S  0.0   0.1   0:00.00 [7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27msh -c sh '-c' 'echo "===== TIME / UPTIME ====="[7m^J[27mdate; uptime[7m^J[27mecho -n "resumed: "[7m^J[27mdumpsys activity activities 2>/dev/null | grep -m1 mResumedActivity[7m^J[27m[7m^J[27mecho "===== MEMORY ====="[7m^J[27mgrep -E "MemTotal|MemFree|MemAvailable|SwapTotal|SwapFree|Cached" /proc/meminfo[7m^J[27m[7m^J[27mecho "===== STORAGE ====="[7m^J[27mdf -h /data[7m^J[27m[7m^J[27mecho "===== ANIMATIONS ====="[7m^J[27mecho "window=$(settings get global window_animation_scale) transition=$(settings get global transition_animation_scale) animator=$(settings get global animator_duration_scale) screen_off_ms=$(settings get system screen_off_timeout)"[7m^J[27m[7m^J[27mecho "===== PSS KEY PROCESSES ====="[7m^J[27mdumpsys meminfo 2>/dev/null | head -n 45 | grep -E "projengmenu|youtube|tvrecommendations|tvhome|smarttube|netflix|system \(|surfaceflinger" | head -n 15[7m^J[27m[7m^J[27mecho "===== TOP PROCESSES (sample 2 of 2, 5s apart) ====="[7m^J[27mtop -b -n 2 -d 5 -m 15 | tail -n 19[7m^J[27m[7m^J[27mecho "===== CPUINFO WINDOW ====="[7m^J[27mdumpsys cpuinfo 2>/dev/null | head -n 20[7m^J[27m[7m^J[27mecho "===== PACKAGES ====="[7m^J[27mecho -n "total="; pm list packages | wc -l[7m^J[27mecho -n "user="; pm list packages -3 | wc -l[7m^J[27mecho "disabled:"; pm list packages -d[7m^J[27mecho -n "clone pid="; pidof com.google.android.youtube.tv.morphe[7m^J[27mecho -n "stock youtube pid="; pidof com.google.android.youtube.tv[7m^J[27mecho "(empty pid = not running)"'
+ 9084 root         20   0    0    0    0 S  0.0   0.0   0:00.00 [kworker/3:0]
+ 9081 root         RT   0    0    0    0 S  0.0   0.0   0:00.04 [irq/51-(null)]
+===== CPUINFO WINDOW =====
+Load: 109.35 / 109.86 / 102.51
+CPU usage from 105000ms to 7621ms ago (2026-12-12 14:31:29.769 to 2026-12-12 14:33:07.148):
+  46% 8304/com.google.android.youtube.tv.morphe: 38% user + 7.9% kernel / faults: 84272 minor 510 major
+  16% 2760/media.codec: 1.9% user + 15% kernel / faults: 995 minor 20 major
+  9.9% 2694/system_server: 6.7% user + 3.1% kernel / faults: 26294 minor 308 major
+  7% 2579/surfaceflinger: 3.9% user + 3% kernel / faults: 10440 minor 14 major
+  4.5% 855/cfinteractive: 0% user + 4.5% kernel
+  3.1% 4018/com.spocky.projengmenu: 2.4% user + 0.6% kernel / faults: 19008 minor 191 major
+  2.7% 2559/android.hardware.graphics.composer@2.2-service: 1.2% user + 1.4% kernel / faults: 314 minor 10 major
+  2.7% 2577/audioserver: 2.3% user + 0.3% kernel / faults: 501 minor 18 major
+  2% 2564/mstar.hardware.audio@2.0-service: 0.3% user + 1.6% kernel / faults: 142 minor 4 major
+  1.5% 4255/com.android.vending: 1.2% user + 0.3% kernel / faults: 4929 minor 39 major
+  1.5% 4100/com.google.android.gms: 1.2% user + 0.3% kernel / faults: 7401 minor 297 major
+  1.3% 2275/logd: 0.6% user + 0.6% kernel / faults: 265 minor 13 major
+  1.1% 1193/mmcqd/0: 0% user + 1.1% kernel
+  1.1% 3156/MTGVDO_Callback: 0% user + 1.1% kernel
+  0.9% 3025/dtv_svc: 0.5% user + 0.4% kernel / faults: 9 minor 1 major
+  0.9% 3/ksoftirqd/0: 0% user + 0.9% kernel
+  0.6% 3413/teatro_tv_browser: 0.4% user + 0.2% kernel
+  0.6% 5708/com.google.android.apps.mediashell: 0.4% user + 0.1% kernel / faults: 3941 minor 130 major
+===== PACKAGES =====
+total=101
+user=9
+disabled:
+package:com.google.android.tvlauncher
+package:com.miui.tv.analytics
+clone pid=8304
+stock youtube pid=(empty pid = not running)

@@ -1,0 +1,121 @@
+===== ALL HOME ACTIVITIES =====
+2 activities found:
+  Activity #0:
+    priority=2 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true
+    com.google.android.tvlauncher/.MainActivity
+  Activity #1:
+    priority=-1000 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true
+    com.android.tv.settings/.system.FallbackHome
+===== HOME ROLE HOLDERS =====
+cmd: Can't find service: role
+===== PROJECTIVY INSTALLED? =====
+path=(empty=not installed)
+===== LAUNCHER PROCESSES =====
+--- com.google.android.tvlauncher pid=5073
+VmRSS:	  113112 kB
+VmSwap:	   15600 kB
+cpu_ticks utime=1570 stime=261
+--- com.mitv.tvhome.atv pid=4075
+VmRSS:	  100432 kB
+VmSwap:	   32024 kB
+cpu_ticks utime=747 stime=169
+--- com.google.android.tvrecommendations pid=4227
+VmRSS:	   94588 kB
+VmSwap:	    4888 kB
+cpu_ticks utime=198 stime=48
+===== TVHOME PROCESS RECORD =====
+  *APP* UID 10030 ProcessRecord{d06b38f 4075:com.mitv.tvhome.atv/u0a30}
+    user #0 uid=10030 gids={50030, 20030, 9997, 3002, 3003}
+    requiredAbi=armeabi-v7a instructionSet=arm
+    class=com.mitv.tvhome.atv.app.TvHomeApplicationAtv
+    dir=/data/app/com.mitv.tvhome.atv-gWD6p1QP8jPUXy6yqUz5eQ==/base.apk publicDir=/data/app/com.mitv.tvhome.atv-gWD6p1QP8jPUXy6yqUz5eQ==/base.apk data=/data/user/0/com.mitv.tvhome.atv
+    packageList={com.mitv.tvhome.atv}
+    compat={213dpi always-compat}
+    thread=android.app.IApplicationThread$Stub$Proxy@f5cdeba
+    pid=4075 starting=false
+    lastActivityTime=-27m19s817ms lastPssTime=-15m49s432ms pssStatType=0 nextPssTime=+21m38s966ms
+    adjSeq=4819 lruSeq=0 lastPss=49MB lastSwapPss=28MB lastCachedPss=49MB lastCachedSwapPss=28MB
+    procStateMemTracker: best=1 (1=1 1.0x, 4=1 2.25x)
+    cached=false empty=true
+    oom: max=1001 curRaw=700 setRaw=700 cur=700 set=700
+    curSchedGroup=0 setSchedGroup=0 systemNoUi=false trimMemoryLevel=0
+    curProcState=14 repProcState=14 pssProcState=10 setProcState=14 lastStateTime=-26m50s312ms
+    hasShownUi=true pendingUiClean=false hasAboveClient=false treatLikeActivity=false
+    lastTopTime=-26m58s662ms
+--
+      - ActivityRecord{357c165 u0 com.mitv.tvhome.atv/.app.PatchWallActivity t198}
+    Connections:
+      - ConnectionRecord{60ef8d4 u0 CR WACT com.google.android.gms/.measurement.service.MeasurementBrokerService:@7fe6e27}
+    Published Providers:
+      - androidx.startup.InitializationProvider
+        -> ContentProviderRecord{443b16b u0 com.mitv.tvhome.atv/androidx.startup.InitializationProvider}
+      - androidx.lifecycle.ProcessLifecycleOwnerInitializer
+        -> ContentProviderRecord{4a354c8 u0 com.mitv.tvhome.atv/androidx.lifecycle.ProcessLifecycleOwnerInitializer}
+      - com.mitv.tvhome.datastore.DataProvider
+        -> ContentProviderRecord{8103961 u0 com.mitv.tvhome.atv/com.mitv.tvhome.datastore.DataProvider}
+      - com.mitv.tvhome.datastore.MiTVProvider
+        -> ContentProviderRecord{26a2c86 u0 com.mitv.tvhome.atv/com.mitv.tvhome.datastore.MiTVProvider}
+      - com.mitv.patchwall.media.provider.PatchWallProvider
+        -> ContentProviderRecord{669f947 u0 com.mitv.tvhome.atv/com.mitv.patchwall.media.provider.PatchWallProvider}
+      - com.google.firebase.provider.FirebaseInitProvider
+        -> ContentProviderRecord{8fcf574 u0 com.mitv.tvhome.atv/com.google.firebase.provider.FirebaseInitProvider}
+      - com.mitv.tvhome.atv.app.globalsearch.GlobalSearchProvider
+        -> ContentProviderRecord{2360a9d u0 com.mitv.tvhome.atv/.app.globalsearch.GlobalSearchProvider}
+      - com.mitv.tvhome.content.UsAwakenProvider
+        -> ContentProviderRecord{aac8b12 u0 com.mitv.tvhome.atv/com.mitv.tvhome.content.UsAwakenProvider}
+    Connected Providers:
+===== TVHOME TOP ACTIVITIES IN ITS PROCESS =====
+      userId=0 effectiveUid=u0a30 mCallingUid=1000 mUserSetupComplete=true mCallingPackage=android
+      affinity=.PatchWall
+      intent={act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10800000 pkg=com.mitv.tvhome.atv cmp=com.mitv.tvhome.atv/.app.PatchWallActivity}
+      realActivity=com.mitv.tvhome.atv/.app.PatchWallActivity
+      autoRemoveRecents=false isPersistable=false numFullscreen=1 activityType=1
+      rootWasReset=false mNeverRelinquishIdentity=true mReuseTask=false mLockTaskAuth=LOCK_TASK_AUTH_PINNABLE
+      Activities=[ActivityRecord{357c165 u0 com.mitv.tvhome.atv/.app.PatchWallActivity t198}]
+      askedCompatMode=false inRecents=true isAvailable=true
+      stackId=1
+      hasBeenVisible=true mResizeMode=RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION mSupportsPictureInPicture=false isResizeable=true lastActiveTime=51096 (inactive for 1622s)
+      * Hist #0: ActivityRecord{357c165 u0 com.mitv.tvhome.atv/.app.PatchWallActivity t198}
+          packageName=com.mitv.tvhome.atv processName=com.mitv.tvhome.atv
+          launchedFromUid=1000 launchedFromPackage=android userId=0
+          app=ProcessRecord{d06b38f 4075:com.mitv.tvhome.atv/u0a30}
+          Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10800000 pkg=com.mitv.tvhome.atv cmp=com.mitv.tvhome.atv/.app.PatchWallActivity (has extras) }
+          frontOfTask=true task=TaskRecord{ddefe4e #198 A=.PatchWall U=0 StackId=1 sz=1}
+          taskAffinity=.PatchWall
+          realActivity=com.mitv.tvhome.atv/.app.PatchWallActivity
+          baseDir=/data/app/com.mitv.tvhome.atv-gWD6p1QP8jPUXy6yqUz5eQ==/base.apk
+          dataDir=/data/user/0/com.mitv.tvhome.atv
+          stateNotNeeded=true componentSpecified=true mActivityType=standard
+          compat={213dpi always-compat} labelRes=0x7f110038 icon=0x7f0e0002 theme=0x7f12000e
+--
+    Running activities (most recent first):
+      TaskRecord{ddefe4e #198 A=.PatchWall U=0 StackId=1 sz=1}
+        Run #0: ActivityRecord{357c165 u0 com.mitv.tvhome.atv/.app.PatchWallActivity t198}
+
+    mLastPausedActivity: ActivityRecord{357c165 u0 com.mitv.tvhome.atv/.app.PatchWallActivity t198}
+
+  ResumedActivity: ActivityRecord{db5e72e u0 com.android.tv.settings/.MainSettings t199}
+===== TVHOME PACKAGE FLAGS =====
+    flags=[ SYSTEM HAS_CODE ALLOW_CLEAR_USER_DATA UPDATED_SYSTEM_APP LARGE_HEAP ]
+    privateFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION PARTIALLY_DIRECT_BOOT_AWARE PRIVILEGED ]
+    pkgFlags=[ SYSTEM HAS_CODE ALLOW_CLEAR_USER_DATA UPDATED_SYSTEM_APP LARGE_HEAP ]
+    User 0: ceDataInode=-4294966698 installed=true hidden=false suspended=false stopped=false notLaunched=false enabled=0 instant=false virtual=false
+        android.permission.READ_EXTERNAL_STORAGE: granted=true, flags=[ GRANTED_BY_DEFAULT ]
+        android.permission.READ_PHONE_STATE: granted=true, flags=[ GRANTED_BY_DEFAULT ]
+        android.permission.WRITE_EXTERNAL_STORAGE: granted=true, flags=[ GRANTED_BY_DEFAULT ]
+    flags=[ SYSTEM HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP ]
+    privateFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION PRIVILEGED ]
+    pkgFlags=[ SYSTEM HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP ]
+--- tvlauncher flags ---
+    flags=[ SYSTEM HAS_CODE ALLOW_CLEAR_USER_DATA UPDATED_SYSTEM_APP ]
+    pkgFlags=[ SYSTEM HAS_CODE ALLOW_CLEAR_USER_DATA UPDATED_SYSTEM_APP ]
+    flags=[ SYSTEM HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    pkgFlags=[ SYSTEM HAS_CODE ALLOW_CLEAR_USER_DATA ]
+===== ACCESSIBILITY SERVICES ENABLED =====
+enabled_accessibility_services=null
+accessibility_enabled=0
+===== SCREENSAVER / DAYDREAM =====
+screensaver_components=com.google.android.backdrop/.Backdrop
+screensaver_enabled=1
+dream_over_charging=null
+dream_over_battery=null

@@ -1,0 +1,73 @@
+===== TIME / UPTIME =====
+Sat Dec 12 14:34:19 +06 2026
+ 14:34:19 up 43 min,  0 users,  load average: 108.91, 109.63, 102.97
+resumed:     mResumedActivity: ActivityRecord{43e66dd u0 com.google.android.youtube.tv.morphe/com.google.android.apps.youtube.tv.activity.MainActivity t213}
+===== MEMORY =====
+MemTotal:        1449632 kB
+MemFree:           59544 kB
+MemAvailable:     456144 kB
+Cached:           458224 kB
+SwapCached:         1836 kB
+SwapTotal:        204796 kB
+SwapFree:          11340 kB
+===== STORAGE =====
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/block/mmcblk0p37 4.1G  2.3G  1.6G  60% /data
+===== ANIMATIONS =====
+window=0.5 transition=0.5 animator=0.5 screen_off_ms=600000
+===== PSS KEY PROCESSES =====
+    219,954K: com.google.android.youtube.tv.morphe (pid 8304 / activities)
+     53,343K: system (pid 2694)
+     36,018K: com.spocky.projengmenu (pid 4018 / activities)
+     22,161K: com.mitv.tvhome.atv (pid 5283)
+     16,294K: com.google.android.tvrecommendations (pid 4185)
+      4,435K: surfaceflinger (pid 2579)
+===== TOP PROCESSES (sample 2 of 2, 5s apart) =====
+Mem:   1449632k total,  1395300k used,    54332k free,    13652k buffers
+Swap:   204796k total,   193456k used,    11340k free,   457560k cached
+400%cpu 154%user   8%nice 100%sys  97%idle   3%iow   0%irq  38%sirq   0%host
+  PID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ ARGS                       
+ 8304 u0_a74       12  -8 1.6G 258M 109M S  140  18.2   4:18.19 com.google.android.youtube.tv.morphe
+ 2760 mediacodec   20   0 308M 9.2M 7.8M S 37.8   0.6   2:29.85 media.codec hw/android.hardware.media.omx@1.0-service
+ 9181 shell        20   0 5.8M 3.3M 2.6M R 35.1   0.2   0:00.12 top -b -n 2 -d 5 -m 15
+ 4255 u0_a19       20   0 1.1G  79M  58M S 18.9   5.5   0:35.66 com.android.vending
+ 2694 system       18  -2 1.7G  92M  72M S 13.5   6.4   2:33.44 system_server
+ 4100 u0_a11       20   0 1.3G 132M  92M S  8.1   9.3   0:54.59 com.google.android.gms
+ 2579 system       -2  -8 287M 9.0M 7.4M S  8.1   0.6   4:05.27 surfaceflinger
+    3 root         20   0    0    0    0 S  8.1   0.0   0:13.84 [ksoftirqd/0]
+ 2751 root         20   0  14M 3.1M 2.6M S  5.4   0.2   0:10.05 installd
+ 7770 root         20   0    0    0    0 S  2.7   0.0   0:02.32 [kworker/2:3]
+ 3156 root         RT   0    0    0    0 S  2.7   0.0   0:18.51 [MTGVDO_Callback]
+ 3025 root         20   0 1.2G 4.5M 3.7M S  2.7   0.3   0:29.57 dtv_svc --am -input_fifo
+ 2578 root         -2   0 5.0M 1.9M 1.6M S  2.7   0.1   0:01.45 lmkd
+ 2577 audioserver  20   0  64M 5.7M 4.6M S  2.7   0.4   0:31.44 audioserver
+ 2564 audioserver  20   0 266M 6.0M 5.7M S  2.7   0.4   0:23.94 mstar.hardware.audio@2.0-service
+===== CPUINFO WINDOW =====
+Load: 109.0 / 109.62 / 103.04
+CPU usage from 85250ms to 7600ms ago (2026-12-12 14:33:07.148 to 2026-12-12 14:34:24.798):
+  28% 8304/com.google.android.youtube.tv.morphe: 21% user + 6.5% kernel / faults: 16848 minor 1 major
+  28% 2760/media.codec: 2.5% user + 25% kernel / faults: 16 minor
+  10% 2694/system_server: 6.4% user + 4% kernel / faults: 1197 minor 3 major
+  6.5% 2579/surfaceflinger: 3.3% user + 3.1% kernel / faults: 7764 minor
+  5.3% 855/cfinteractive: 0% user + 5.3% kernel
+  3.1% 2577/audioserver: 2.5% user + 0.5% kernel
+  2.2% 2559/android.hardware.graphics.composer@2.2-service: 1% user + 1.1% kernel
+  2.1% 2564/mstar.hardware.audio@2.0-service: 0.4% user + 1.6% kernel
+  1.3% 3156/MTGVDO_Callback: 0% user + 1.3% kernel
+  1.1% 2275/logd: 0.5% user + 0.6% kernel / faults: 26 minor 1 major
+  0.9% 3025/dtv_svc: 0.5% user + 0.3% kernel / faults: 2 minor
+  0.8% 8517/kworker/3:1: 0% user + 0.8% kernel
+  0.7% 8645/kworker/0:2: 0% user + 0.7% kernel
+  0.7% 3/ksoftirqd/0: 0% user + 0.7% kernel
+  0.7% 4255/com.android.vending: 0.5% user + 0.1% kernel / faults: 1151 minor 6 major
+  0.6% 3413/teatro_tv_browser: 0.4% user + 0.2% kernel
+  0.4% 2406/irq/42-scaler: 0% user + 0.4% kernel
+  0.3% 2665/DMS_SetMVOP_Tas: 0% user + 0.3% kernel
+===== PACKAGES =====
+total=101
+user=9
+disabled:
+package:com.google.android.tvlauncher
+package:com.miui.tv.analytics
+clone pid=8304
+stock youtube pid=(empty pid = not running)

@@ -1,0 +1,79 @@
+--- com.google.android.tvrecommendations ---
+pid=4227
+cpu_ticks utime=176 stime=45 total_sec=1
+VmRSS:	   95340 kB
+VmSwap:	    4808 kB
+--- com.miui.tv.analytics ---
+pid=6579
+cpu_ticks utime=90 stime=28 total_sec=0
+VmRSS:	   78080 kB
+VmSwap:	    4028 kB
+--- com.xiaomi.mitv.updateservice ---
+pid=6623
+cpu_ticks utime=461 stime=80 total_sec=4
+VmRSS:	  129692 kB
+VmSwap:	    3904 kB
+--- com.xiaomi.mitv.tvmanager:centralservice ---
+pid=4405
+cpu_ticks utime=108 stime=31 total_sec=1
+VmRSS:	   76352 kB
+VmSwap:	   10684 kB
+--- com.google.android.tvlauncher ---
+pid=5073
+cpu_ticks utime=1348 stime=227 total_sec=15
+VmRSS:	  111640 kB
+VmSwap:	   13812 kB
+--- com.mitv.tvhome.atv ---
+pid=4075
+cpu_ticks utime=665 stime=159 total_sec=7
+VmRSS:	   99220 kB
+VmSwap:	   31952 kB
+===== CPUINFO WINDOW =====
+Load: 106.51 / 104.59 / 78.08
+CPU usage from 344120ms to 44080ms ago (2026-12-12 13:22:30.126 to 2026-12-12 13:27:30.167):
+  1.2% 854/cfinteractive: 0% user + 1.2% kernel
+  0.8% 2705/system_server: 0.6% user + 0.2% kernel / faults: 4011 minor 17 major
+  0.6% 3031/dtv_svc: 0.2% user + 0.3% kernel / faults: 245 minor
+  0.5% 21/kworker/2:0: 0% user + 0.5% kernel
+  0.4% 3158/MTGVDO_Callback: 0.4% user + 0% kernel
+  0.4% 2570/android.hardware.graphics.composer@2.2-service: 0.2% user + 0.1% kernel / faults: 7 minor
+  0.3% 3844/com.google.android.gms: 0.2% user + 0% kernel / faults: 2236 minor 10 major
+  0.3% 5073/com.google.android.tvlauncher: 0.2% user + 0% kernel / faults: 1911 minor
+  0.3% 3423/teatro_tv_browser: 0.1% user + 0.1% kernel
+  0.2% 5952/com.google.android.apps.mediashell: 0.2% user + 0% kernel / faults: 348 minor 6 major
+  0.1% 2614/MtkRmServer: 0% user + 0.1% kernel / faults: 2 minor 2 major
+  0.1% 3121/HDMI Rx task: 0% user + 0.1% kernel
+  0.1% 5422/com.netflix.ninja: 0.1% user + 0% kernel / faults: 281 minor
+  0.1% 2846/app_man: 0% user + 0.1% kernel
+  0.1% 2658/irq/42-(null: 0.1% user + 0% kernel
+  0.1% 3177/TunerVifMonTask: 0.1% user + 0% kernel
+  0.1% 3966/xiaomi.tvservice: 0.1% user + 0% kernel / faults: 3896 minor 30 major
+  0.1% 2753/wificond: 0.1% user + 0% kernel / faults: 1848 minor
+  0.1% 7/rcu_preempt: 0% user + 0.1% kernel
+  0.1% 2417/irq/42-scaler: 0% user + 0.1% kernel
+  0.1% 2778/mdnsd: 0% user + 0% kernel / faults: 316 minor
+  0% 3635/com.android.tv.settings: 0% user + 0% kernel / faults: 676 minor
+  0% 2671/DISP_MON: 0% user + 0% kernel
+  0% 3128/HDMI SyncFieldF: 0% user + 0% kernel
+  0% 3133/AUD_DEC_MONITOR: 0% user + 0% kernel
+  0% 3134/AUD_DEC_MONITOR: 0% user + 0% kernel
+  0% 3135/AudFeedStr: 0% user + 0% kernel
+  0% 2804/SCRBMTGDMXTHRD: 0% user + 0% kernel
+  0% 2803/MTGDMXTHRD: 0% user + 0% kernel
+  0% 5692/com.android.vending:background: 0% user + 0% kernel / faults: 210 minor
+  0% 2702/main_thread: 0% user + 0% kernel
+  0% 2929/Audio Mon Task: 0% user + 0% kernel
+  0% 3188/MTGFVR-Mon: 0% user + 0% kernel
+===== LAUNCHER DEPENDENCY REFS: recommendations =====
+    seq=1, package=com.google.android.tvrecommendations
+        d9b1a39 com.mitv.tvhome.atv/com.mitv.androidtv.recommendations.InitializeChannelsReceiver filter 76090a2
+    seq=1, package=com.google.android.tvrecommendations
+===== RECOMMENDATIONS: notification listener / services =====
+      android.media.tv.action.REQUEST_CHANNEL_BROWSABLE:
+          Action: "android.media.tv.action.REQUEST_CHANNEL_BROWSABLE"
+        b1d82a8 com.google.android.tvrecommendations/.WatchNextPreferenceReceiver filter 433a8c8
+        b1d82a8 com.google.android.tvrecommendations/.WatchNextPreferenceReceiver filter 433a8c8
+      android.media.tv.action.CHANNEL_BROWSABLE_REQUESTED:
+          Action: "android.media.tv.action.CHANNEL_BROWSABLE_REQUESTED"
+      android.service.notification.NotificationListenerService:
+          Action: "android.service.notification.NotificationListenerService"

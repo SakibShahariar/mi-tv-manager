@@ -1,0 +1,88 @@
+===== TIME / UPTIME =====
+Sat Dec 12 14:44:29 +06 2026
+ 14:44:29 up 4 min,  0 users,  load average: 108.52, 64.38, 27.04
+resumed:     mResumedActivity: ActivityRecord{b2342f2 u0 com.spocky.projengmenu/.ui.home.MainActivity t214}
+===== MEMORY =====
+MemTotal:        1449632 kB
+MemAvailable:     582956 kB
+SwapTotal:        204796 kB
+SwapFree:          34476 kB
+===== PSS RANKED (top 40) =====
+Applications Memory Usage (in Kilobytes):
+Uptime: 264431 Realtime: 264431
+
+Total PSS by process:
+    179,645K: com.google.android.youtube.tv.morphe (pid 5130 / activities)
+     68,419K: com.google.android.gms (pid 3844)
+     44,461K: system (pid 2694)
+     40,829K: com.xiaomi.mitv.updateservice (pid 6131)
+     39,079K: com.google.android.katniss:search (pid 5645)
+     38,817K: com.android.vending (pid 4492)
+     38,567K: com.google.android.gms.unstable (pid 5496)
+     38,013K: com.google.android.katniss:interactor (pid 5714)
+     35,133K: com.spocky.projengmenu (pid 4073 / activities)
+     32,277K: com.google.android.tts (pid 5971)
+     29,463K: com.prism.music (pid 6257)
+     24,704K: com.google.android.apps.mediashell (pid 5479)
+     23,332K: app.revanced.android.gms (pid 5153)
+     20,780K: com.alphainventor.filemanager (pid 6207)
+     19,918K: com.google.android.tungsten.setupwraith (pid 6014)
+     19,098K: com.google.android.inputmethod.latin (pid 3497)
+     18,931K: app.revanced.android.gms:persistent (pid 6183)
+     16,509K:  --native-window-size=1280x720  (pid 3555)
+     16,349K: teatro_tv_browser (pid 3426)
+     14,363K: dtv_svc (pid 3034)
+     13,478K: com.xiaomi.mitv.tvmanager:centralservice (pid 4381)
+     11,855K: com.android.systemui (pid 3515)
+     11,104K: com.mediatek.wwtv.tvcenter (pid 5252)
+     10,779K: xiaomi.tvservice (pid 3970)
+      9,553K: com.android.tv.settings (pid 3646)
+      8,823K: logd (pid 2273)
+      8,755K: com.android.bluetooth (pid 3472)
+      7,979K: com.google.android.tv.remote.service (pid 3736)
+      7,820K: com.mediatek.network (pid 6072)
+      7,426K: com.xiaomi.android.tvsetup.partnercustomizer (pid 3982)
+      6,473K: android.process.acore (pid 5940)
+      5,470K: com.mediatek.tv.agent (pid 3561)
+      5,384K: com.mediatek.tvinput (pid 3954)
+      4,597K: android.hardware.graphics.composer@2.2-service (pid 2557)
+      4,573K: audioserver (pid 2574)
+      4,526K: com.android.providers.calendar (pid 5325)
+      4,474K: surfaceflinger (pid 2576)
+      4,322K: com.google.android.partnersetup (pid 5884)
+      4,238K: com.android.providers.tv (pid 6415)
+      4,203K: media.codec (pid 2762)
+      4,165K: com.google.process.gapps (pid 4342)
+===== TOP (sample 2) =====
+Mem:   1449632k total,  1331980k used,   117652k free,    15800k buffers
+Swap:   204796k total,   170280k used,    34516k free,   504908k cached
+400%cpu  35%user   0%nice  30%sys 335%idle   0%iow   0%irq   0%sirq   0%host
+  PID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ ARGS                       
+ 6463 shell        20   0 5.8M 3.4M 2.7M R 27.0   0.2   0:00.13 top -b -n 2 -d 5 -m 20
+ 4073 u0_a81       10 -10 1.1G 111M  95M S 10.8   7.8   0:26.85 com.spocky.projengmenu
+ 2576 system       -2  -8 287M  12M  11M S 10.8   0.8   0:22.88 surfaceflinger
+  855 root         RT   0    0    0    0 S 10.8   0.0   0:09.58 [cfinteractive]
+ 3034 root         20   0 1.2G 6.5M 5.6M S  2.7   0.4   0:10.03 dtv_svc --am -input_fifo
+ 2838 root         20   0 473M 3.6M 3.6M S  2.7   0.2   0:00.81 app_man -c /mnt/vendor/linux_rootfs/basic/am_config -s /mnt/vendor/linux_rootfs/basic/am_start.ini -input_fifo
+ 2557 system       -3  -8 305M 9.3M 8.8M S  2.7   0.6   0:09.21 android.hardware.graphics.composer@2.2-service
+ 6464 shell        20   0 5.8M 3.0M 2.6M S  0.0   0.2   0:00.01 tail -n 24
+ 6415 u0_a0        20   0 0.9G  63M  58M S  0.0   4.4   0:00.21 com.android.providers.tv
+ 6398 shell        20   0 4.4M 2.4M 2.0M S  0.0   0.1   0:00.01 [7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27msh -c input keyevent 3[7m^J[27msleep 20[7m^J[27mecho "===== TIME / UPTIME ====="[7m^J[27mdate; uptime[7m^J[27mecho -n "resumed: "[7m^J[27mdumpsys activity activities 2>/dev/null | grep -m1 mResumedActivity[7m^J[27m[7m^J[27mecho "===== MEMORY ====="[7m^J[27mgrep -E "MemTotal|MemAvailable|SwapTotal|SwapFree" /proc/meminfo[7m^J[27m[7m^J[27mecho "===== PSS RANKED (top 40) ====="[7m^J[27mdumpsys meminfo 2>/dev/null | head -n 45[7m^J[27m[7m^J[27mecho "===== TOP (sample 2) ====="[7m^J[27mtop -b -n 2 -d 5 -m 20 | tail -n 24[7m^J[27m[7m^J[27mecho "===== SCREENSAVER ====="[7m^J[27mecho -n "components="; settings get secure screensaver_components[7m^J[27mecho -n "enabled="; settings get secure screensaver_enabled[7m^J[27m[7m^J[27mecho "===== PROCESS COUNT ====="[7m^J[27mps -A 2>/dev/null | wc -l[7m^J[27mps -A 2>/dev/null | grep -E "prism|filemanager|mediashell|backdrop|skystream|vlc|sendfiles|smarttube" | head -n 20
+ 6396 shell        20   0 4.4M 2.5M 2.1M S  0.0   0.1   0:00.01 [7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27m[7m[27msh -c sh '-c' 'input keyevent 3[7m^J[27msleep 20[7m^J[27mecho "===== TIME / UPTIME ====="[7m^J[27mdate; uptime[7m^J[27mecho -n "resumed: "[7m^J[27mdumpsys activity activities 2>/dev/null | grep -m1 mResumedActivity[7m^J[27m[7m^J[27mecho "===== MEMORY ====="[7m^J[27mgrep -E "MemTotal|MemAvailable|SwapTotal|SwapFree" /proc/meminfo[7m^J[27m[7m^J[27mecho "===== PSS RANKED (top 40) ====="[7m^J[27mdumpsys meminfo 2>/dev/null | head -n 45[7m^J[27m[7m^J[27mecho "===== TOP (sample 2) ====="[7m^J[27mtop -b -n 2 -d 5 -m 20 | tail -n 24[7m^J[27m[7m^J[27mecho "===== SCREENSAVER ====="[7m^J[27mecho -n "components="; settings get secure screensaver_components[7m^J[27mecho -n "enabled="; settings get secure screensaver_enabled[7m^J[27m[7m^J[27mecho "===== PROCESS COUNT ====="[7m^J[27mps -A 2>/dev/null | wc -l[7m^J[27mps -A 2>/dev/null | grep -E "prism|filemanager|mediashell|backdrop|skystream|vlc|sendfiles|smarttube" | head -n 20'
+ 6257 u0_a69       20   0 1.0G  93M  83M S  0.0   6.5   0:06.26 com.prism.music
+ 6207 u0_a68       20   0 1.6G  86M  78M S  0.0   6.0   0:01.79 com.alphainventor.filemanager
+ 6183 u0_a70       20   0 1.0G  90M  84M S  0.0   6.3   0:00.75 app.revanced.android.gms:persistent
+ 6131 system       20   0 1.1G 124M  98M S  0.0   8.7   0:04.08 com.xiaomi.mitv.updateservice
+ 6072 system       20   0 1.0G  70M  66M S  0.0   4.9   0:00.29 com.mediatek.network
+ 6014 u0_a23       20   0 1.0G  81M  75M S  0.0   5.7   0:00.91 com.google.android.tungsten.setupwraith
+ 5971 u0_a57       20   0 1.0G  95M  86M S  0.0   6.7   0:01.13 com.google.android.tts
+ 5940 u0_a31       20   0 0.9G  68M  62M S  0.0   4.8   0:00.58 android.process.acore
+ 5916 u0_a63       20   0 0.9G  57M  53M S  0.0   4.0   0:00.16 com.google.process.gapps
+===== SCREENSAVER =====
+components=com.google.android.backdrop/.Backdrop
+enabled=1
+===== PROCESS COUNT =====
+433
+u0_a21        5479  2397 1178208  95132 0                   0 S com.google.android.apps.mediashell
+u0_a68        6207  2397 1746540  87724 0                   0 S com.alphainventor.filemanager
+u0_a69        6257  2397 1122060  95164 0                   0 S com.prism.music

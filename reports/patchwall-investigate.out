@@ -1,0 +1,73 @@
+===== PROCESSES =====
+--- com.mitv.tvhome.atv pid=5283
+VmRSS:	   33996 kB
+VmSwap:	   16956 kB
+cpu_ticks utime=418 stime=98
+--- com.mitv.tvhome.michannel pid=
+--- mitv.service pid=
+     22,243K: com.mitv.tvhome.atv (pid 5283)
+===== TVHOME PACKAGE SUMMARY =====
+package:/data/app/com.mitv.tvhome.atv-gWD6p1QP8jPUXy6yqUz5eQ==/base.apk
+    versionName=4.21.151
+    pkgFlags=[ SYSTEM HAS_CODE ALLOW_CLEAR_USER_DATA UPDATED_SYSTEM_APP LARGE_HEAP ]
+    User 0: ceDataInode=-4294966698 installed=true hidden=false suspended=false stopped=false notLaunched=false enabled=0 instant=false virtual=false
+    versionName=3.6.4
+    pkgFlags=[ SYSTEM HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP ]
+===== TVHOME BOOT / PATCHWALL REFS IN OWN PACKAGE =====
+        d760d1d com.mitv.tvhome.atv/.app.PatchWallActivity filter 92d2127
+        d760d1d com.mitv.tvhome.atv/.app.PatchWallActivity filter 5fe257d
+        d760d1d com.mitv.tvhome.atv/.app.PatchWallActivity filter 37b2fd4
+        d760d1d com.mitv.tvhome.atv/.app.PatchWallActivity filter 8503c72
+        5acfa54 com.mitv.tvhome.atv/com.mitv.androidtv.recommendations.InitializeChannelsReceiver filter d1fe810
+          Action: "android.intent.action.BOOT_COMPLETED"
+          Action: "android.intent.action.BOOT_COMPLETED"
+      android.intent.action.BOOT_COMPLETED:
+          Action: "android.intent.action.BOOT_COMPLETED"
+          Action: "android.intent.action.BOOT_COMPLETED"
+      android.permission.RECEIVE_BOOT_COMPLETED
+      android.permission.RECEIVE_BOOT_COMPLETED: granted=true
+===== PATCHWALL REFS IN OTHER PACKAGES =====
+--- mitv.service
+--- com.xiaomi.mitv.tvmanager
+--- com.android.tv.settings
+        c34f7f1 com.android.tv.settings/.device.patchwall.LawDetailActivity filter ac2a7a6
+        999a54f com.android.tv.settings/.device.patchwall.RegionSettingsActivity filter 61f2d01
+--- com.google.android.katniss
+===== MICHANNEL PACKAGE =====
+package:/data/app/com.mitv.tvhome.michannel-s2ShS4DXakomX_yV7s5eFw==/base.apk
+    versionName=2.7
+    pkgFlags=[ SYSTEM HAS_CODE ALLOW_CLEAR_USER_DATA UPDATED_SYSTEM_APP ]
+    User 0: ceDataInode=-4294966274 installed=true hidden=false suspended=false stopped=false notLaunched=false enabled=0 instant=false virtual=false
+    versionName=1.2
+    pkgFlags=[ SYSTEM HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP ]
+===== MITV.SERVICE PACKAGE =====
+package:/system/app/TvService/TvService.apk
+    versionName=6305
+    pkgFlags=[ SYSTEM HAS_CODE PERSISTENT ALLOW_CLEAR_USER_DATA ALLOW_BACKUP ]
+    User 0: ceDataInode=-4294966909 installed=true hidden=false suspended=false stopped=false notLaunched=false enabled=0 instant=false virtual=false
+Receiver Resolver Table:
+        96e387 mitv.service/.ShutdownReceiver filter ff1ef81
+        96e387 mitv.service/.ShutdownReceiver filter ff1ef81
+Service Resolver Table:
+      mitv.service.TvServer:
+        afc32b4 mitv.service/.TvServer filter 717b28b
+          Action: "mitv.service.TvServer"
+      mitv.service.TvSettingService:
+        c9edd mitv.service/.TvSettingService filter fff8f68
+          Action: "mitv.service.TvSettingService"
+===== PATCHWALL TASK STATE =====
+===== TVHOME CONTENT PROVIDERS =====
+Registered ContentProviders:
+  com.mitv.tvhome.atv/androidx.lifecycle.ProcessLifecycleOwnerInitializer:
+    Provider{3aa54a2 com.mitv.tvhome.atv/androidx.lifecycle.ProcessLifecycleOwnerInitializer}
+    Provider{c9b9533 com.mitv.tvhome.atv/com.mitv.tvhome.datastore.DataProvider}
+    Provider{e2640f0 com.mitv.tvhome.atv/com.mitv.tvhome.datastore.MiTVProvider}
+    Provider{7b2f669 com.mitv.tvhome.atv/com.mitv.patchwall.media.provider.PatchWallProvider}
+    Provider{c7d18ee com.mitv.tvhome.atv/com.google.firebase.provider.FirebaseInitProvider}
+    Provider{4f0518f com.mitv.tvhome.atv/.app.globalsearch.GlobalSearchProvider}
+    Provider{6c67c1c com.mitv.tvhome.atv/com.mitv.tvhome.content.UsAwakenProvider}
+    Provider{5fb9025 com.mitv.tvhome.atv/androidx.startup.InitializationProvider}
+    Provider{7b2f669 com.mitv.tvhome.atv/com.mitv.patchwall.media.provider.PatchWallProvider}
+    Provider{5fb9025 com.mitv.tvhome.atv/androidx.startup.InitializationProvider}
+    Provider{c9b9533 com.mitv.tvhome.atv/com.mitv.tvhome.datastore.DataProvider}
+    Provider{c7d18ee com.mitv.tvhome.atv/com.google.firebase.provider.FirebaseInitProvider}

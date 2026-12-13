@@ -1,0 +1,58 @@
+# Mi TV Manager — Xiaomi Mi TV P1 32 performance optimization
+
+Working project for tuning a Xiaomi Mi TV P1 32 (`L32M6-6AEU`, device codename
+`volver` / `MiTV_MSSP2`) running Android 9 (API 28) on ARMv7 (`armeabi-v7a`),
+with ~1.4 GB RAM and 4.1 GB `/data` (1.7 GB free at first baseline).
+
+Goals, in priority order: faster/smoother home navigation, lower background
+RAM and CPU, faster app launches, no wasted storage — while preserving
+YouTube, Wi-Fi, Bluetooth, audio, live TV, HDMI, casting, the remote, and
+firmware updates. YouTube Morphe replacement comes **after** tuning (see the
+plan in `AGENTS.md`).
+
+## Layout
+
+- `scripts/` — host/device scripts. `baseline_tv.sh` is a *device-side* `sh`
+  script sent to the TV with `adb exec-out sh -c …`.
+- `reports/` — timestamped diagnostic baselines (`baseline-<timestamp>.txt`).
+- `backups/` — package/settings state captured **before every change**.
+- `changes/` — `CHANGELOG.md`: every modification, exact command, measured
+  before/after impact, and rollback command.
+
+## Connecting to the TV (Fedora + fish)
+
+The TV's IP can change after a restart (DHCP). **Discover it, don't hardcode.**
+It was `192.168.0.107` originally and `192.168.0.102` after a reboot
+(MAC `60:1d:9d:fa:ce:40`).
+
+```fish
+# find the TV on the LAN (its ADB port is 5555)
+ping -c2 192.168.0.102
+adb connect 192.168.0.102:5555
+adb devices
+```
+
+Known quirk: the TV's Wi-Fi dozes aggressively when idle (see reports), so
+`adb shell` connections often hang/time out. `exec-out` with a single
+combined script works far more reliably. If the TV is unreachable, wake it
+with the remote (open any app / play a video) and retry. A fresh
+`adb disconnect` + `adb connect` before a long script also helps.
+
+## Recapturing the baseline
+
+```fish
+set ts (date +%Y%m%d-%H%M%S)
+adb -s 192.168.0.102:5555 exec-out sh -c (cat scripts/baseline_tv.sh) > reports/baseline-$ts.txt
+cp reports/baseline-$ts.txt backups/packages-$ts.txt
+```
+
+(Replace the IP above with the currently discovered one.)
+
+## Safety rules
+
+No root, no bootloader unlocking, no flashing, no factory reset, no blind
+debloat, no disabling Play Services / firmware updates / Bluetooth / audio /
+tuner / SystemUI, no deleting app data as a shortcut, never uninstall the
+stock launcher or official YouTube. Prefer one reversible change at a time
+(`pm disable-user --user 0 <pkg>` + recorded restore) with before/after
+measurements. Full rules in `AGENTS.md`.
