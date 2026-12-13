@@ -112,3 +112,17 @@ found sensible (`reports/developer-options-20261212.md`); TTS kept
 investigations, performance checks, idle audit, Wi-Fi idle test,
 developer options, Morphe prep), `scripts/*` (exact device scripts used),
 `backups/*` (pre-change package lists).
+
+## Addendum 2026-12-13 — controlled re-evaluation
+
+Historical performance claims above are downgraded: most were
+single-snapshot or mixed-window measurements at differing uptimes,
+cache states and workloads (`reports/evidence-quality-20261213.md`).
+State changes (packages/settings/launcher) remain verified by
+read-back; performance *magnitudes* are unproven until the controlled
+baseline runs (`reports/controlled-baseline-20261213.md` — blocked
+2026-12-13, TV asleep; harness `scripts/performance-benchmark.sh`
+validated offline incl. blocked path). See
+`reports/performance-comparison-20261213.md` for confirmed vs unproven
+vs regressed items, and `reports/measurement-methodology.md` +
+`reports/benchmark-limitations.md` for the replacement protocol.

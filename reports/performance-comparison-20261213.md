@@ -1,0 +1,90 @@
+# Performance comparison — honest re-evaluation (2026-12-13)
+
+Detail: `evidence-quality-20261213.md`. Method for any future numbers:
+`measurement-methodology.md`. This report deliberately does **not**
+claim the controlled baseline or playback runs happened — both are
+blocked pending a wake-TV user session (see sibling reports).
+
+## A. Historical baseline (2026-12-12, preliminary evidence)
+
+Single-snapshot / mixed-method numbers at 19 min uptime, Google HOME,
+stock YouTube 7.28.301 installed (force-stopped), transitions at 1.0:
+MemAvailable 572,388 kB (1 sample, Settings foreground), swap 93% used,
+dumpsys-window idle top process 1.6%, playback (stock, unknown video)
+51% CPU / 166 MB PSS, storage 1.7 GB free, 109 packages.
+Limitations: evidence-quality #1–#10, #19. Treat as a snapshot of a
+dirty, mid-diagnostics system — not a controlled reference.
+
+## B. Current controlled baseline
+
+**Not yet collected** (TV unreachable at session start; harness verified
+offline and blocked-path tested). This remains the #1 outstanding
+measurement. Until the 3×60 s idle windows exist, every idle
+RAM/CPU "improvement" claim from 2026-12-12 stays *unproven*.
+
+## C. Controlled A/B comparison
+
+**Unavailable.** Stock-vs-clone was never run with the same video,
+resolution, window, or uptime; stock is now uninstalled (user 0) and
+restoring it needs explicit approval. Historical playback percentages
+(51% stock / 46% clone, different windows & videos) support only the
+weak claim "clone playback CPU is in the same range as stock's was".
+
+## Confirmed improvements (state-verified, not vibe-verified)
+
+- Transition animation scale 1.0 → 0.5 — read-back verified.
+- 21 packages removed (3 user apps + 18 defaults), each `pm uninstall`
+  Success + empty `pm path`; freed /data measured at change time
+  (+118 MB, +26 MB, +7 MB batches). Rollback paths recorded.
+- 5 packages disabled (analytics, Google launcher, recommendations,
+  tvhome, michannel) — verified in `pm list packages -d` and by process
+  absence after reboot; Projectivy HOME verified after reboot.
+- Launcher stack: Google launcher process *eliminated* (disabled), not
+  merely shrunk — its ~32–39 MB PSS and wakeups are gone by construction.
+- Morphe clone: ad-free playback user-verified (functional, not perf).
+- Wi-Fi idle reachability over 13 min: 249/250 pings (functional).
+
+## Unproven improvements (plausible, not measured comparably)
+
+- Idle MemAvailable increase (572→583–610 MB): single snapshots at
+  19 min vs 4–6 min uptime; swap/cache confounds fully cover the delta.
+- Idle CPU decrease: no matched windows; both eras measured ~0% for the
+  candidates — there was little idle CPU to reclaim.
+- Navigation/launch responsiveness: never timed (#19). Animations at
+  0.5 may *feel* faster; no evidence quantifies it.
+- Boot time: never measured.
+
+## Regressions / costs
+
+- Clone PSS while playing (207–220 MB) > stock's early sample (166 MB)
+  — confounded by runtime/cache, but the clone+MicroG stack (220+42 MB
+  PSS while playing, measured) is the heaviest resident cost on the TV.
+- /data free space *down* despite removals: 1.7 GB → 1.5–1.6 GB
+  (clone 72 MB + MicroG 43 MB + Projectivy 11 MB installed).
+- TV still goes fully offline in deep overnight idle (observed next-day);
+  the 13-min Wi-Fi test does not cover this.
+- Phone (TECNO CK7n) cannot hear the router's 5 GHz low band (ch36) and
+  stays on 2.4 GHz — pre-existing hardware limitation, not a regression
+  caused by the makeover; router DFS channels are refused by its driver
+  (both ch52 and ch100 stored-but-not-applied, documented 2026-12-12).
+
+## Answer to the core question
+
+**Did the makeover genuinely improve performance, or did methodology
+inflate it?** Both, in different places:
+- *Real, verifiable:* less resident launcher-stack bloat (a whole
+  process eliminated), 21 fewer packages, halved transition animation,
+  ad-free playback, lighter package/settings surface. These are state
+  facts, not measurements.
+- *Inflated/unproven:* any numeric RAM/CPU "improvement" percentage from
+  2026-12-12. The deltas sit inside the uptime/cache/workload variance
+  of the methods used. The honest statement is "idle cost was already
+  ~0% CPU; remaining gains are RAM residency (~10–30 MB PSS class) and
+  responsiveness feel — unquantified until the controlled baseline runs."
+
+## Remaining acceptance tests (from Phase 6, none silently passed)
+
+Boot-to-HOME timing · HOME-button routing after reboot · HDMI/live-TV
+switching · phone casting · Bluetooth audio (if used) · overnight
+idle/ADB reachability · clone sign-in via MicroG · responsiveness
+timings (Phase 5 protocol in methodology doc).

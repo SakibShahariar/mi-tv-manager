@@ -56,3 +56,24 @@ tuner / SystemUI, no deleting app data as a shortcut, never uninstall the
 stock launcher or official YouTube. Prefer one reversible change at a time
 (`pm disable-user --user 0 <pkg>` + recorded restore) with before/after
 measurements. Full rules in `AGENTS.md`.
+
+## Controlled re-evaluation (2026-12-13)
+
+The original before/after numbers were mostly single snapshots at
+different uptimes/workloads — **treat them as preliminary** (see
+`reports/evidence-quality-20261213.md` for per-measurement classes and
+`reports/performance-comparison-20261213.md` for corrected conclusions).
+State changes themselves (packages, settings, launcher) were verified
+by read-back and are not in doubt; performance *magnitudes* are.
+
+Standardized harness (read-only, `/proc/stat` window deltas, JSON + MD):
+
+```fish
+./scripts/performance-benchmark.sh 192.168.0.102:5555 60 idle1
+```
+
+Controlled idle/playback baselines are **blocked pending a wake-TV
+session** (`reports/controlled-baseline-20261213.md`,
+`reports/playback-benchmark-20261213.md`). Protocol:
+`reports/measurement-methodology.md`; limits:
+`reports/benchmark-limitations.md`.
